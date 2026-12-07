@@ -699,7 +699,6 @@ body.is_booting .boot_sweep_line {
 .about_bg_photo {
   position: absolute;
   inset: -12%;
-  background-image: url('/portfolio/scifi-env.jpg');
   background-size: cover;
   background-position: 60% 42%;
   opacity: 0.38;

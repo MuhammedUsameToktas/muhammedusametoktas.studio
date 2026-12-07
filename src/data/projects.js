@@ -11,14 +11,14 @@ export const PROJECTS_DATA = [
     category: '3D Art',
     status: 'Portfolio Showcase',
     isPlaceholder: false,
-    art: '/portfolio/scifi-env.jpg',
+    art: './portfolio/scifi-env.jpg',
     gallery: [
-      { src: '/portfolio/scifi-env.jpg', caption: 'Sci-Fi Environment Render' },
-      { src: '/portfolio/bedroom-3d.jpg', caption: 'Stylized Isometric Bedroom' },
-      { src: '/portfolio/mushrooms-3d.jpg', caption: 'Mushrooms in Bottle' },
-      { src: '/portfolio/container-3d-angle.jpg', caption: 'Game Lab Shipping Container' },
-      { src: '/portfolio/powerbox-3d.jpg', caption: 'Power Box 3D Prop' },
-      { src: '/portfolio/winebarrel-3d.jpg', caption: 'Wooden Wine Barrel' }
+      { src: './portfolio/scifi-env.jpg', caption: 'Sci-Fi Environment Render' },
+      { src: './portfolio/bedroom-3d.jpg', caption: 'Stylized Isometric Bedroom' },
+      { src: './portfolio/mushrooms-3d.jpg', caption: 'Mushrooms in Bottle' },
+      { src: './portfolio/container-3d-angle.jpg', caption: 'Game Lab Shipping Container' },
+      { src: './portfolio/powerbox-3d.jpg', caption: 'Power Box 3D Prop' },
+      { src: './portfolio/winebarrel-3d.jpg', caption: 'Wooden Wine Barrel' }
     ],
     roles: '3D Modeling · Texturing · Lighting & Rendering',
     format: 'Blender · Autodesk Maya · ZBrush',
@@ -44,10 +44,10 @@ export const PROJECTS_DATA = [
     category: 'Games',
     status: 'In Development',
     isPlaceholder: false,
-    art: '/portfolio/iso-palace-25d.png',
+    art: './portfolio/iso-palace-25d.png',
     gallery: [
-      { src: '/portfolio/iso-palace-25d.png', caption: 'Isometric Palace Level Layout' },
-      { src: '/portfolio/winebarrel-3d.jpg', caption: 'Medieval Wooden Barrel Prop' }
+      { src: './portfolio/iso-palace-25d.png', caption: 'Isometric Palace Level Layout' },
+      { src: './portfolio/winebarrel-3d.jpg', caption: 'Medieval Wooden Barrel Prop' }
     ],
     roles: 'Game Design · Game Development · Creative Direction · Project Management',
     format: '4-Player Co-op',
@@ -74,9 +74,9 @@ export const PROJECTS_DATA = [
     category: 'UI / UX',
     status: 'Completed Study',
     isPlaceholder: false,
-    art: '/portfolio/ui-ux-hud.jpg',
+    art: './portfolio/ui-ux-hud.jpg',
     gallery: [
-      { src: '/portfolio/ui-ux-hud.jpg', caption: 'Colored Retro CRT Racing HUD' }
+      { src: './portfolio/ui-ux-hud.jpg', caption: 'Colored Retro CRT Racing HUD' }
     ],
     roles: 'UI / UX Design · Visual Direction',
     format: 'Game Interface Design',
@@ -102,11 +102,11 @@ export const PROJECTS_DATA = [
     category: '2D & Level Design',
     status: 'Portfolio Showcase',
     isPlaceholder: false,
-    art: '/portfolio/pixel-level.png',
+    art: './portfolio/pixel-level.png',
     gallery: [
-      { src: '/portfolio/pixel-level.png', caption: 'Platformer Level Tileset Layout' },
-      { src: '/portfolio/pixel-forest-2d.png', caption: 'Night Magic Forest Scene' },
-      { src: '/portfolio/iso-palace-25d.png', caption: 'Isometric Palace Blockout' }
+      { src: './portfolio/pixel-level.png', caption: 'Platformer Level Tileset Layout' },
+      { src: './portfolio/pixel-forest-2d.png', caption: 'Night Magic Forest Scene' },
+      { src: './portfolio/iso-palace-25d.png', caption: 'Isometric Palace Blockout' }
     ],
     roles: 'Level Design · 2D Art · Tileset Design',
     format: 'Aseprite · 2D Level Design',
@@ -132,12 +132,12 @@ export const PROJECTS_DATA = [
     category: '2D & Level Design',
     status: 'Portfolio Showcase',
     isPlaceholder: false,
-    art: '/portfolio/character-sheet-2d.jpg',
+    art: './portfolio/character-sheet-2d.jpg',
     gallery: [
-      { src: '/portfolio/character-sheet-2d.jpg', caption: 'Character & World Concept Sheet' },
-      { src: '/portfolio/cyborg-2d.png', caption: 'Cyborg Robot Character' },
-      { src: '/portfolio/standing-robot-2d.png', caption: 'Standing Robot Sketch' },
-      { src: '/portfolio/robot-arm-2d.png', caption: 'Mechanical Arm Design' }
+      { src: './portfolio/character-sheet-2d.jpg', caption: 'Character & World Concept Sheet' },
+      { src: './portfolio/cyborg-2d.png', caption: 'Cyborg Robot Character' },
+      { src: './portfolio/standing-robot-2d.png', caption: 'Standing Robot Sketch' },
+      { src: './portfolio/robot-arm-2d.png', caption: 'Mechanical Arm Design' }
     ],
     roles: 'Game Preproduction · Character Design',
     format: '2D Concept Art',
@@ -163,9 +163,9 @@ export const PROJECTS_DATA = [
     category: 'Design Studies',
     status: 'Physical Prototype',
     isPlaceholder: false,
-    art: '/portfolio/toy-prototype.jpg',
+    art: './portfolio/toy-prototype.jpg',
     gallery: [
-      { src: '/portfolio/toy-prototype.jpg', caption: 'Handcrafted Articulated Mecha Prototype' }
+      { src: './portfolio/toy-prototype.jpg', caption: 'Handcrafted Articulated Mecha Prototype' }
     ],
     roles: 'Physical Prototyping · Character Form',
     format: 'Physical Toy Design',
