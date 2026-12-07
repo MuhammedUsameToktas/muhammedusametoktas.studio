@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MUT | Muhammed Usame Toktaş — Game Designer &amp; Indie Developer</title>
+    <meta
+      name="description"
+      content="Interactive console-inspired portfolio of Muhammed Usame Toktaş — Game Designer, Indie Game Developer, Creative Direction & Project Management."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- PlayStation 5 SST-inspired Clean Humanist Sans Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-CeEUFhpy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Batstr98.css">
+  </head>
+  <body>
+    <!-- Subtle Cobalt Startup Light Sweep (No White Flash) -->
+    <div class="boot_sweep_line" id="boot_sweep_line" aria-hidden="true"></div>
+
+    <!-- =========================================================================
+         1. ICONIC AUTOMATIC OPENING ANIMATION & TRANSITION
+         ========================================================================= -->
+    <div class="console_intro" id="console_intro" aria-hidden="true">
+      <!-- Subtle Atmospheric Light & Rising Dust Motes (PS5 Boot Feel) -->
+      <div class="intro_ambient_orb orb_a"></div>
+      <div class="intro_ambient_orb orb_b"></div>
+      <div class="intro_motes">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="intro_aperture"></div>
+
+      <div id="initial_logo" class="initial_logo">
+        <div class="mut_intro_brand">
+          <div class="mut_emblem_frame">
+            <svg class="mut_monogram_svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <polygon
+                class="intro_hex_ring"
+                points="80,14 140,48 140,112 80,146 20,112 20,48"
+                stroke="rgba(255,255,255,0.45)"
+                stroke-width="2"
+                fill="none"
+              />
+              <polygon class="intro_part p1" points="40,114 40,52 54,52 68,82 54,114" fill="#ffffff" />
+              <polygon class="intro_part p2" points="68,82 80,55 92,82 80,109" fill="#2e84e6" />
+              <polygon class="intro_part p3" points="120,114 120,52 106,52 92,82 106,114" fill="#ffffff" />
+              <polygon class="intro_part p4" points="48,48 112,48 105,40 55,40" fill="#ffffff" />
+            </svg>
+            <div class="emblem_sheen"></div>
+          </div>
+
+          <div class="brand_title_text">MUT</div>
+          <div class="brand_creator_text">Muhammed Usame Toktaş</div>
+          <div class="brand_sub_text">Game Designer for Fun.</div>
+        </div>
+      </div>
+
+      <button type="button" class="intro_sound_hint" id="intro_sound_hint" aria-label="Enable opening sound">
+        Click anywhere for sound
+      </button>
+    </div>
+
+    <!-- =========================================================================
+         2. MAIN CONSOLE INTERFACE
+         ========================================================================= -->
+    <div class="console_ui" id="console_ui">
+      <!-- Full-Viewport Atmospheric Background Layer -->
+      <div class="background" aria-hidden="true">
+        <div class="bg_home_content tab_content" id="bg_home">
+          <div id="game_bg" class="game_bg"></div>
+          <div class="hero_scrim"></div>
+        </div>
+
+        <div class="bg_about_content tab_content" id="bg_about">
+          <div class="about_bg_photo" id="about_bg_photo"></div>
+          <div class="about_bg_scrim"></div>
+          <div class="about_bg_glow" id="about_bg_glow"></div>
+        </div>
+
+        <div class="bg_store_content tab_content" id="bg_store">
+          <div class="subtle_canvas_bg"></div>
+        </div>
+
+        <div class="bg_friends_content tab_content" id="bg_friends">
+          <div class="subtle_canvas_bg"></div>
+        </div>
+      </div>
+
+      <!-- Foreground Layer -->
+      <div class="foreground">
+        <!-- Sticky 3-Column PS5 Top Navigation Bar -->
+        <header class="top_bar" id="top_bar">
+          <!-- Left: MUT Quick Menu Trigger -->
+          <div class="top_bar_left">
+            <button
+              type="button"
+              class="profile_trigger"
+              id="profileBtn"
+              aria-label="Open MUT Menu and Settings"
+              title="Open MUT Menu & Settings"
+            >
+              <span class="profile_monogram">MUT</span>
+              <span class="profile_menu_lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Center: L1 / Tabs / R1 -->
+          <nav class="l1r1_tabs_list" aria-label="Primary sections">
+            <button type="button" class="bumper_icon l1_icon" aria-label="Previous tab (L1)" title="Previous tab (L1)">
+              L1
+            </button>
+
+            <div class="tabs_track" id="tabs_track">
+              <button type="button" class="tab active" id="tab_home_btn" data-bg="bg_home" data-fg="fg_home">Home</button>
+              <button type="button" class="tab" id="tab_about_btn" data-bg="bg_about" data-fg="fg_about">Who I Am</button>
+              <button type="button" class="tab" id="tab_store_btn" data-bg="bg_store" data-fg="fg_store">Projects</button>
+              <button type="button" class="tab" id="tab_friends_btn" data-bg="bg_friends" data-fg="fg_friends">Community</button>
+              <span class="tab_indicator" id="tab_indicator" aria-hidden="true"></span>
+            </div>
+
+            <button type="button" class="bumper_icon r1_icon" aria-label="Next tab (R1)" title="Next tab (R1)">
+              R1
+            </button>
+          </nav>
+
+          <!-- Right: Real-Time Clock -->
+          <div class="top_bar_right">
+            <span id="time" class="console_clock">12:00</span>
+          </div>
+        </header>
+
+        <!-- =================================================================
+             TAB 1: HOME (PLAYER ACCOUNT STRIP + PROJECT CAROUSEL + OVERVIEW)
+             ================================================================= -->
+        <main class="fg_home_content tab_content" id="fg_home">
+          <!-- Clean PlayStation-Style Player Account Strip -->
+          <section class="ps_account_strip" id="ps_player_account_card" aria-label="Creator account">
+            <div class="ps_account_identity">
+              <div class="ps_account_avatar has_photo">
+                <img src="/portfolio/portrait.jpg" alt="Muhammed Usame Toktaş" />
+              </div>
+              <div class="ps_account_text">
+                <div class="ps_account_name_row">
+                  <span class="ps_account_name">Muhammed Usame Toktaş</span>
+                  <span class="ps_account_divider" aria-hidden="true">·</span>
+                  <span class="ps_account_role">Game Designer &amp; Indie Game Developer</span>
+                </div>
+                <div class="ps_account_philosophy">“Game Designer for Fun.”</div>
+              </div>
+            </div>
+            <button type="button" class="ps_account_btn" id="account_view_bio_btn">
+              Who I Am
+            </button>
+          </section>
+
+          <!-- Horizontal PS5 Project Tiles Carousel -->
+          <section class="games_list" aria-label="Projects carousel">
+            <div class="games_slider" id="games_slider">
+              <!-- Populated by main.js -->
+            </div>
+          </section>
+
+          <!-- Lower Hero Title, Primary CTA & Clean Project Info Cards -->
+          <section class="home_lower_stage">
+            <div class="home_hero_col">
+              <p class="hero_category_line" id="game_play_time"></p>
+              <h1 class="hero_project_title" id="game_name"></h1>
+              <p class="hero_project_summary" id="game_summary"></p>
+
+              <div class="hero_cta_row">
+                <button type="button" class="ps5_primary_pill" id="game_start_button">
+                  Explore Project
+                </button>
+                <button type="button" class="ps5_secondary_pill" id="actionDetailsBtn">
+                  Details
+                </button>
+              </div>
+            </div>
+
+            <!-- 3 Clean Frosted PS5 Overview Cards (No Fake Trophies or Points) -->
+            <div class="home_info_cards">
+              <article class="info_card">
+                <span class="info_card_label">Role &amp; Focus</span>
+                <h2 class="info_card_value" id="card_role_value"></h2>
+              </article>
+
+              <article class="info_card">
+                <span class="info_card_label">Format</span>
+                <h2 class="info_card_value" id="card_format_value"></h2>
+                <p class="info_card_sub" id="card_category_sub"></p>
+              </article>
+
+              <article class="info_card">
+                <span class="info_card_label">Status</span>
+                <h2 class="info_card_value" id="card_status_value"></h2>
+                <p class="info_card_sub" id="card_status_note"></p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Quiet Bottom Navigation Hints -->
+          <footer class="home_hint_bar" aria-label="Keyboard shortcuts">
+            <span><kbd>←</kbd> <kbd>→</kbd> Browse</span>
+            <span><kbd>Enter</kbd> Open project</span>
+            <span><kbd>L1</kbd> <kbd>R1</kbd> Switch tabs</span>
+            <span><kbd>M</kbd> Menu</span>
+          </footer>
+        </main>
+
+        <!-- Subtle Pinned PS5 Chapter Rail (Visible on Who I Am) -->
+        <nav class="cine_chapter_rail" id="cine_chapter_rail" aria-label="Story chapters" aria-hidden="true">
+          <button type="button" class="cine_dot active" data-act="act_identity" title="01 Identity">
+            <span class="dot_label">Identity</span>
+            <span class="dot_pip"></span>
+          </button>
+          <button type="button" class="cine_dot" data-act="act_dimensions" title="02 3D · 2.5D · 2D Craft">
+            <span class="dot_label">3D · 2.5D · 2D</span>
+            <span class="dot_pip"></span>
+          </button>
+          <button type="button" class="cine_dot" data-act="act_experience" title="03 Experience & Education">
+            <span class="dot_label">Journey</span>
+            <span class="dot_pip"></span>
+          </button>
+          <button type="button" class="cine_dot" data-act="act_skills" title="04 Skills & Tools">
+            <span class="dot_label">Skills</span>
+            <span class="dot_pip"></span>
+          </button>
+          <button type="button" class="cine_dot" data-act="act_connect" title="05 Connect & CV">
+            <span class="dot_label">Connect</span>
+            <span class="dot_pip"></span>
+          </button>
+        </nav>
+
+        <!-- =================================================================
+             TAB 2: WHO I AM — ACTIVE CINEMATIC 3D / 2.5D / 2D PARALLAX STAGE
+             ================================================================= -->
+        <div class="fg_about_content tab_content" id="fg_about">
+          <!-- Main 3D Perspective Camera World -->
+          <div class="about_camera_rig" id="about_camera_rig">
+
+            <!-- ACT 01: OPENING ESTABLISHING SHOT — IDENTITY & 2.5D PORTRAIT DIORAMA -->
+            <section class="cine_act act_identity" id="act_identity" data-act-index="0">
+              <div class="act_identity_grid">
+                <div class="identity_copy_plane">
+                  <span class="section_eyebrow">01 · Who I Am</span>
+                  <h1 class="about_hero_title">Muhammed Usame Toktaş</h1>
+                  <p class="about_hero_role">Game Designer &amp; Indie Game Developer</p>
+                  <blockquote class="about_quote">“Game Designer for Fun.”</blockquote>
+                  <p class="about_lead_copy">
+                    I am a Game Designer and Indie Game Developer with a passion for creating interactive experiences,
+                    designing gameplay systems, and turning creative ideas into playable games. I enjoy exploring new
+                    ideas, solving design problems, experimenting with mechanics, and working with people to bring games
+                    to life.
+                  </p>
+
+                  <div class="identity_facts_row">
+                    <div class="identity_fact">
+                      <span class="fact_k">Location</span>
+                      <span class="fact_v">Istanbul, Türkiye</span>
+                    </div>
+                    <div class="identity_fact">
+                      <span class="fact_k">Origin</span>
+                      <span class="fact_v">Cologne, Germany</span>
+                    </div>
+                    <div class="identity_fact">
+                      <span class="fact_k">Languages</span>
+                      <span class="fact_v">Turkish · English · German</span>
+                    </div>
+                  </div>
+
+                  <div class="identity_actions">
+                    <a
+                      href="/portfolio/Muhammed-Usame-Toktas-CV.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ps5_primary_pill"
+                      id="about_open_cv_btn"
+                    >
+                      Open CV (PDF)
+                    </a>
+                    <a
+                      href="/portfolio/MUT-Portfolio.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ps5_secondary_pill"
+                      id="about_open_portfolio_pdf_btn"
+                    >
+                      Open Portfolio (PDF)
+                    </a>
+                    <button type="button" class="ps5_secondary_pill" id="about_jump_connect_btn">
+                      Contact Details
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 2.5D Multi-Plane Portrait Diorama (Backplate + Portrait + 2D Cutout) -->
+                <div class="portrait_stage_3d" id="portrait_stage_3d">
+                  <div
+                    class="portrait_plane_back"
+                    data-cam-layer
+                    data-speed-y="-0.08"
+                    data-speed-x="-18"
+                    data-z="-50"
+                  >
+                    <img src="/portfolio/scifi-env.jpg" alt="" aria-hidden="true" />
+                  </div>
+
+                  <div
+                    class="portrait_plane_mid"
+                    data-cam-layer
+                    data-speed-y="0.03"
+                    data-speed-x="0"
+                    data-z="0"
+                  >
+                    <img src="/portfolio/portrait.jpg" alt="Muhammed Usame Toktaş balancing a red apple on his head" />
+                    <div class="portrait_caption_bar">
+                      <span>Muhammed Usame Toktaş</span>
+                      <span>Digital Game Design · Istanbul</span>
+                    </div>
+                  </div>
+
+                  <div
+                    class="portrait_plane_front"
+                    data-cam-layer
+                    data-speed-y="0.18"
+                    data-speed-x="28"
+                    data-z="75"
+                  >
+                    <img src="/portfolio/standing-robot-2d.png" alt="Original hand-drawn character sketch by Muhammed Usame Toktaş" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ACT 02: TRACKING & CRANE SHOTS — 3D · 2.5D · 2D PARALLAX CRAFT -->
+            <section class="cine_act act_dimensions" id="act_dimensions" data-act-index="1">
+              <div class="section_heading_block" data-cam-layer data-speed-y="0.04" data-z="12">
+                <span class="section_eyebrow">02 · Across Dimensions</span>
+                <h2 class="section_title">3D, 2.5D &amp; 2D Worlds</h2>
+                <p class="section_sub_copy">
+                  Original environments, isometric level blockouts, prop renders, and hand-drawn character art from my
+                  portfolio archive—layered across depth planes as the camera moves.
+                </p>
+              </div>
+
+              <!-- Stage A: 3D Environments & Stylized Renders (True Z-Depth Collage) -->
+              <div class="dim_stage dim_stage_3d">
+                <div class="dim_stage_visuals stage_3d_collage">
+                  <figure
+                    class="depth_frame frame_3d_main"
+                    data-cam-layer
+                    data-speed-y="-0.06"
+                    data-speed-x="-24"
+                    data-rot-y="7"
+                    data-z="-20"
+                  >
+                    <img src="/portfolio/scifi-env.jpg" alt="3D Sci-Fi Environment Render" />
+                    <figcaption>Sci-Fi Environment · 3D Render</figcaption>
+                  </figure>
+
+                  <figure
+                    class="depth_frame frame_3d_bedroom"
+                    data-cam-layer
+                    data-speed-y="0.11"
+                    data-speed-x="22"
+                    data-rot-y="-8"
+                    data-z="48"
+                  >
+                    <img src="/portfolio/bedroom-3d.jpg" alt="Stylized Isometric 3D Bedroom Diorama" />
+                    <figcaption>Isometric Bedroom · Blender</figcaption>
+                  </figure>
+
+                  <figure
+                    class="depth_frame frame_3d_mushrooms"
+                    data-cam-layer
+                    data-speed-y="0.17"
+                    data-speed-x="-14"
+                    data-rot-y="6"
+                    data-z="72"
+                  >
+                    <img src="/portfolio/mushrooms-3d.jpg" alt="Mushrooms in Bottle 3D Glass Render" />
+                    <figcaption>Mushrooms in Bottle · Lighting Study</figcaption>
+                  </figure>
+                </div>
+
+                <div class="dim_stage_copy" data-cam-layer data-speed-y="0.05" data-z="20">
+                  <span class="dim_tag">3D Space · Depth &amp; Atmosphere</span>
+                  <h3>3D Environments &amp; Renders</h3>
+                  <p>
+                    From moody cinematic sci-fi valleys to warm stylized dioramas and glass lighting studies—building
+                    worlds in Blender, Autodesk Maya, and ZBrush that carry mood before a single line of dialogue.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Stage B: 2.5D Isometric Level Design & Game Props -->
+              <div class="dim_stage dim_stage_25d dim_reversed">
+                <div class="dim_stage_copy" data-cam-layer data-speed-y="0.05" data-z="20">
+                  <span class="dim_tag">2.5D Perspective · Spatial Design</span>
+                  <h3>Isometric Levels &amp; Game-Ready Props</h3>
+                  <p>
+                    Designing readable spatial architecture, sightlines, and elevation flow alongside Substance-textured
+                    3D game props—bridging level preproduction and in-engine presentation.
+                  </p>
+                </div>
+
+                <div class="dim_stage_visuals stage_25d_collage">
+                  <figure
+                    class="depth_frame frame_25d_palace"
+                    data-cam-layer
+                    data-speed-y="-0.05"
+                    data-speed-x="16"
+                    data-rot-x="9"
+                    data-rot-y="-10"
+                    data-z="0"
+                  >
+                    <img src="/portfolio/iso-palace-25d.png" alt="Isometric Palace Level Blockout" />
+                    <figcaption>Isometric Palace · Level Layout</figcaption>
+                  </figure>
+
+                  <figure
+                    class="depth_frame frame_25d_container"
+                    data-cam-layer
+                    data-speed-y="0.12"
+                    data-speed-x="-26"
+                    data-rot-y="8"
+                    data-z="52"
+                  >
+                    <img src="/portfolio/container-3d.jpg" alt="Game Lab Shipping Container Substance Render" />
+                    <figcaption>Game Lab Container · Substance</figcaption>
+                  </figure>
+
+                  <figure
+                    class="depth_frame frame_25d_powerbox"
+                    data-cam-layer
+                    data-speed-y="0.18"
+                    data-speed-x="20"
+                    data-rot-y="-6"
+                    data-z="82"
+                  >
+                    <img src="/portfolio/powerbox-3d.jpg" alt="3D Power Box Prop Render" />
+                    <figcaption>Power Box · 3D Prop</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- Stage C: 2D Hand-Drawn Cutouts & Pixel Worlds (True Multi-Plane 2D Parallax) -->
+              <div class="dim_stage dim_stage_2d">
+                <div class="dim_stage_visuals stage_2d_diorama">
+                  <!-- Plane 0 (Back): Pixel Art Night Forest & Character Concept Sheet -->
+                  <figure
+                    class="depth_frame frame_2d_pixel"
+                    data-cam-layer
+                    data-speed-y="-0.08"
+                    data-speed-x="-18"
+                    data-z="-35"
+                  >
+                    <img src="/portfolio/pixel-forest-2d.png" class="pixel_crisp" alt="2D Pixel Art Night Magic Forest Scene" />
+                    <figcaption>Magic Forest · Aseprite Tileset</figcaption>
+                  </figure>
+
+                  <figure
+                    class="depth_frame frame_2d_sheet"
+                    data-cam-layer
+                    data-speed-y="0.02"
+                    data-speed-x="12"
+                    data-z="0"
+                  >
+                    <img src="/portfolio/character-sheet-2d.jpg" alt="Hand-drawn 2D Character and World Concept Designs" />
+                    <figcaption>Character &amp; World Concepts · 2D</figcaption>
+                  </figure>
+
+                  <!-- Plane 1 (Mid): Floating Transparent 2D Cyborg Cutout -->
+                  <div
+                    class="cutout_layer cutout_cyborg"
+                    data-cam-layer
+                    data-speed-y="0.16"
+                    data-speed-x="-34"
+                    data-z="64"
+                  >
+                    <img src="/portfolio/cyborg-2d.png" alt="Original 2D Cyborg Robot Character" />
+                  </div>
+
+                  <!-- Plane 2 (Foreground): Sweeping Transparent 2D Robot Arm Cutout -->
+                  <div
+                    class="cutout_layer cutout_arm"
+                    data-cam-layer
+                    data-speed-y="0.24"
+                    data-speed-x="40"
+                    data-z="105"
+                  >
+                    <img src="/portfolio/robot-arm-2d.png" alt="Original 2D Mechanical Arm Illustration" />
+                  </div>
+                </div>
+
+                <div class="dim_stage_copy" data-cam-layer data-speed-y="0.05" data-z="20">
+                  <span class="dim_tag">2D Craft · Sketches &amp; Pixel Worlds</span>
+                  <h3>2D Characters, Sketches &amp; Tilesets</h3>
+                  <p>
+                    Every game starts with rough character silhouettes, playful sketches, and readable 2D pixel tilesets
+                    before moving into playable Unity prototypes—keeping personality at the heart of every mechanic.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ACT 03: TRACKING SHOT — REAL EXPERIENCE & EDUCATION FROM CV -->
+            <section class="cine_act act_experience" id="act_experience" data-act-index="2">
+              <div class="section_heading_block" data-cam-layer data-speed-y="0.04" data-z="10">
+                <span class="section_eyebrow">03 · Journey</span>
+                <h2 class="section_title">Experience &amp; Education</h2>
+              </div>
+
+              <div class="experience_layout">
+                <div class="timeline_stack">
+                  <article class="timeline_card" data-cam-layer data-speed-y="0.04" data-rot-y="3" data-z="10">
+                    <div class="timeline_meta">
+                      <span class="timeline_period">2020 — Present</span>
+                      <span class="timeline_kind">Development</span>
+                    </div>
+                    <h3>Indie Game Developer</h3>
+                    <ul>
+                      <li>Developed games and prototypes primarily using Unity.</li>
+                      <li>Participated in various online and offline game jams.</li>
+                      <li>Worked on individual and collaborative game projects.</li>
+                      <li>Experimented with gameplay mechanics, systems, and interactive experiences across stages of development.</li>
+                    </ul>
+                  </article>
+
+                  <article class="timeline_card" data-cam-layer data-speed-y="0.06" data-rot-y="3" data-z="18">
+                    <div class="timeline_meta">
+                      <span class="timeline_period">2023 — 2027</span>
+                      <span class="timeline_kind">Academic Role</span>
+                    </div>
+                    <h3>Student Assistant — İstinye University</h3>
+                    <ul>
+                      <li>Supported the Digital Game Design department and its academic staff.</li>
+                      <li>Assisted students with projects, coursework, and technical questions.</li>
+                      <li>Helped with departmental activities and academic organizations.</li>
+                    </ul>
+                  </article>
+
+                  <article class="timeline_card" data-cam-layer data-speed-y="0.08" data-rot-y="3" data-z="26">
+                    <div class="timeline_meta">
+                      <span class="timeline_period">2023 — 2026</span>
+                      <span class="timeline_kind">Former Co-Founded Community</span>
+                    </div>
+                    <h3>Dottopus Game Design Club</h3>
+                    <ul>
+                      <li>Organized multiple game jams, workshops, talks, and community events.</li>
+                      <li>Coordinated participants, schedules, teams, and event operations.</li>
+                      <li>Collaborated with students, developers, artists, academics, and external participants.</li>
+                    </ul>
+                  </article>
+
+                  <article class="timeline_card timeline_edu_card" data-cam-layer data-speed-y="0.05" data-rot-y="3" data-z="14">
+                    <div class="timeline_meta">
+                      <span class="timeline_period">2023 — 2027</span>
+                      <span class="timeline_kind">Education</span>
+                    </div>
+                    <h3>İstinye University · Digital Game Design</h3>
+                    <p class="edu_faculty">Faculty of Fine Arts, Design and Architecture</p>
+                    <div class="edu_topics">
+                      <span>Game Design &amp; Development</span>
+                      <span>Game Programming</span>
+                      <span>Game Engines</span>
+                      <span>Game Development Pipeline</span>
+                      <span>Production Management</span>
+                      <span>2D &amp; 3D Art &amp; Animation</span>
+                      <span>UI/UX Design</span>
+                      <span>Virtual Reality</span>
+                      <span>Game Preproduction</span>
+                      <span>Interactive Media</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Floating Parallax Side Visual: Dottopus Arcade & Part Time Guards -->
+                <div class="experience_side_stage">
+                  <div
+                    class="arcade_parallax_prop"
+                    data-cam-layer
+                    data-speed-y="0.16"
+                    data-speed-x="16"
+                    data-rot-y="-8"
+                    data-z="56"
+                  >
+                    <img src="/portfolio/dottopus-arcade.png" alt="Dottopus Game Design Club Arcade Artwork" />
+                  </div>
+
+                  <article
+                    class="side_feature_card"
+                    data-cam-layer
+                    data-speed-y="0.07"
+                    data-z="20"
+                  >
+                    <div class="side_feature_thumb" style="background-image: url('/portfolio/iso-palace-25d.png')"></div>
+                    <div class="side_feature_body">
+                      <span class="panel_meta">Featured Project</span>
+                      <h4>Part Time Guards</h4>
+                      <p>
+                        A cooperative medieval fantasy game where up to four friends protect and escort a king and his
+                        horse cart toward his kingdom.
+                      </p>
+                      <button type="button" class="ps5_secondary_pill compact" id="about_open_ptg_btn">
+                        Open Project
+                      </button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <!-- ACT 04: WIDE PAN SHOT — REAL CV SKILLS & TOOLCHAIN -->
+            <section class="cine_act act_skills" id="act_skills" data-act-index="3">
+              <div class="section_heading_block" data-cam-layer data-speed-y="0.04" data-z="10">
+                <span class="section_eyebrow">04 · Capabilities</span>
+                <h2 class="section_title">Skills &amp; Production Toolkit</h2>
+              </div>
+
+              <div class="skills_four_grid">
+                <article class="skill_panel" data-cam-layer data-speed-y="0.03" data-z="8">
+                  <span class="card_index">01</span>
+                  <h3>Game Design</h3>
+                  <ul class="skill_list">
+                    <li>Gameplay Design</li>
+                    <li>Systems Design</li>
+                    <li>Level Design</li>
+                    <li>Game Mechanics</li>
+                    <li>Prototyping</li>
+                    <li>UI/UX Design</li>
+                    <li>Experience Design</li>
+                  </ul>
+                </article>
+
+                <article class="skill_panel" data-cam-layer data-speed-y="0.08" data-z="22">
+                  <span class="card_index">02</span>
+                  <h3>Game Development</h3>
+                  <ul class="skill_list">
+                    <li>Unity</li>
+                    <li>Python</li>
+                    <li>Ren'Py</li>
+                  </ul>
+                </article>
+
+                <article class="skill_panel" data-cam-layer data-speed-y="0.04" data-z="12">
+                  <span class="card_index">03</span>
+                  <h3>Art &amp; Content</h3>
+                  <ul class="skill_list">
+                    <li>Blender</li>
+                    <li>Autodesk Maya</li>
+                    <li>ZBrush</li>
+                    <li>Aseprite</li>
+                    <li>Adobe Photoshop</li>
+                    <li>Adobe After Effects</li>
+                    <li>2D &amp; 3D Modeling</li>
+                    <li>Animation</li>
+                  </ul>
+                </article>
+
+                <article class="skill_panel" data-cam-layer data-speed-y="0.1" data-z="28">
+                  <span class="card_index">04</span>
+                  <h3>Production</h3>
+                  <ul class="skill_list">
+                    <li>Project Coordination</li>
+                    <li>Game Production</li>
+                    <li>Production Pipelines</li>
+                    <li>Team Collaboration</li>
+                    <li>Event Organization</li>
+                    <li>Game Jam Management</li>
+                    <li>Community Building</li>
+                    <li>Planning &amp; Organization</li>
+                  </ul>
+                </article>
+              </div>
+            </section>
+
+            <!-- ACT 05: PULL-BACK FINALE — VERIFIED CONTACT & NAVIGATION -->
+            <section class="cine_act act_connect" id="act_connect" data-act-index="4">
+              <div class="about_cta_card">
+                <span class="section_eyebrow">05 · Connect</span>
+                <h2>Let’s Build Something Playable</h2>
+                <p>
+                  Available for collaborations, game design discussions, and indie game production opportunities.
+                </p>
+
+                <div class="contact_links_row">
+                  <a href="mailto:muhammedusametoktas@gmail.com" class="contact_chip">
+                    muhammedusametoktas@gmail.com
+                  </a>
+                  <a href="https://www.muhammedusametoktas.com" target="_blank" rel="noopener noreferrer" class="contact_chip">
+                    www.muhammedusametoktas.com
+                  </a>
+                  <a href="tel:+905384925518" class="contact_chip">
+                    +90 538 492 55 18
+                  </a>
+                </div>
+
+                <div class="about_cta_actions">
+                  <a
+                    href="/portfolio/Muhammed-Usame-Toktas-CV.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ps5_primary_pill"
+                  >
+                    Open CV (PDF)
+                  </a>
+                  <a
+                    href="/portfolio/MUT-Portfolio.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ps5_secondary_pill"
+                  >
+                    Open Portfolio (PDF)
+                  </a>
+                  <button type="button" class="ps5_secondary_pill" id="cta_home_jump_btn">
+                    Back to Home
+                  </button>
+                  <button type="button" class="ps5_secondary_pill" id="cta_projects_jump_btn">
+                    Project Library
+                  </button>
+                  <button type="button" class="ps5_secondary_pill" id="about_open_community_btn">
+                    Community
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 3: PROJECTS LIBRARY
+             ================================================================= -->
+        <div class="fg_store_content tab_content" id="fg_store">
+          <div class="library_container">
+            <div class="library_header">
+              <div>
+                <span class="section_eyebrow">Portfolio Collection</span>
+                <h1 class="library_title">Projects</h1>
+              </div>
+              <div class="library_filters" id="library_filters" role="tablist" aria-label="Filter projects">
+                <!-- Populated by main.js -->
+              </div>
+            </div>
+
+            <div class="store_cards_grid" id="store_cards_grid">
+              <!-- Populated by main.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================
+             TAB 4: COMMUNITY (DOTTOPUS GAME DESIGN CLUB — FORMER CO-FOUNDED)
+             ================================================================= -->
+        <div class="fg_friends_content tab_content" id="fg_friends">
+          <div class="community_container">
+            <div class="community_hero_split">
+              <div class="community_header_card">
+                <span class="section_eyebrow">Former Co-Founded Community · 2023–2026</span>
+                <h1 class="community_title">Dottopus Game Design Club</h1>
+                <p class="community_lead">
+                  Organized multiple game jams, workshops, talks, and community events—coordinating participants,
+                  schedules, teams, and event operations to build a lasting community around game development and
+                  creative collaboration.
+                </p>
+                <p class="community_note">
+                  Note: Dottopus Game Design Club (2023–2026) is presented as a former co-founded community initiative
+                  rather than a current active role.
+                </p>
+              </div>
+
+              <div class="community_visual_card">
+                <img src="/portfolio/container-3d.jpg" alt="Dottopus Game Lab 3D Shipping Container Render" />
+              </div>
+            </div>
+
+            <div class="community_pillars_grid">
+              <article class="community_pillar_card">
+                <h3>Game Jams</h3>
+                <p>Organized multiple collaborative jam sessions encouraging rapid prototyping, teamwork, and experimentation.</p>
+              </article>
+
+              <article class="community_pillar_card">
+                <h3>Workshops &amp; Talks</h3>
+                <p>Practical sessions and talks focused on game design fundamentals, workflows, and craft sharing.</p>
+              </article>
+
+              <article class="community_pillar_card">
+                <h3>Events &amp; Operations</h3>
+                <p>Coordinated participants, schedules, teams, and event operations across community activities.</p>
+              </article>
+
+              <article class="community_pillar_card">
+                <h3>Collaboration</h3>
+                <p>Collaborated with students, developers, artists, academics, and external participants.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         3. MUT CONTROL CENTER & QUICK MENU PANEL
+         ========================================================================= -->
+    <div class="mut_control_panel" id="mut_control_panel" aria-hidden="true" role="dialog" aria-label="MUT Quick Menu">
+      <div class="panel_backdrop" id="panel_backdrop"></div>
+
+      <aside class="panel_drawer">
+        <!-- Drawer Header -->
+        <div class="panel_header">
+          <div class="panel_identity">
+            <div class="panel_avatar has_photo">
+              <img src="/portfolio/portrait.jpg" alt="Muhammed Usame Toktaş" />
+            </div>
+            <div class="panel_user_meta">
+              <h2 class="panel_username">Muhammed Usame Toktaş</h2>
+              <p class="panel_role">Game Designer &amp; Indie Developer</p>
+              <p class="panel_motto">“Game Designer for Fun.”</p>
+            </div>
+          </div>
+          <button type="button" class="panel_close_btn" id="panel_close_btn" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="panel_scroll_content">
+          <!-- Navigation Shortcuts -->
+          <section class="panel_section">
+            <h3 class="panel_section_title">Navigation</h3>
+            <div class="shortcuts_grid">
+              <button type="button" class="shortcut_tile" data-nav="tab_home_btn">
+                <svg class="s_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5" />
+                  <path d="M5 9.5V20h14V9.5" />
+                </svg>
+                <span class="s_label">Home</span>
+                <span class="s_sub">Main showcase</span>
+              </button>
+
+              <button type="button" class="shortcut_tile" data-nav="tab_about_btn">
+                <svg class="s_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5" />
+                </svg>
+                <span class="s_label">Who I Am</span>
+                <span class="s_sub">Bio &amp; philosophy</span>
+              </button>
+
+              <button type="button" class="shortcut_tile" data-nav="tab_store_btn">
+                <svg class="s_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+                  <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+                  <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+                  <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
+                </svg>
+                <span class="s_label">Projects</span>
+                <span class="s_sub">Project library</span>
+              </button>
+
+              <button type="button" class="shortcut_tile" data-nav="tab_friends_btn">
+                <svg class="s_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="8.5" r="3.25" />
+                  <circle cx="16.5" cy="9.5" r="2.5" />
+                  <path d="M3 19.5c1.2-3 3.4-4.5 6-4.5s4.8 1.5 6 4.5" />
+                  <path d="M15 15.2c2 .3 3.7 1.6 4.5 4.3" />
+                </svg>
+                <span class="s_label">Community</span>
+                <span class="s_sub">Dottopus club</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Console Settings -->
+          <section class="panel_section">
+            <h3 class="panel_section_title">Settings</h3>
+
+            <div class="panel_setting_row">
+              <div class="setting_meta">
+                <span class="setting_lbl">Interface Sound</span>
+                <span class="setting_sub">Subtle audio feedback</span>
+              </div>
+              <button type="button" class="toggle_btn active" id="panel_sound_toggle" aria-label="Toggle interface sound">
+                <span class="thumb"></span>
+              </button>
+            </div>
+
+            <div class="panel_setting_row">
+              <div class="setting_meta">
+                <span class="setting_lbl">Volume</span>
+                <span class="setting_sub">Master audio level</span>
+              </div>
+              <input
+                type="range"
+                id="panel_volume_slider"
+                class="ps5_slider"
+                min="0"
+                max="100"
+                value="70"
+                aria-label="Master volume"
+              />
+            </div>
+
+            <div class="panel_setting_row">
+              <div class="setting_meta">
+                <span class="setting_lbl">Opening Animation</span>
+                <span class="setting_sub">Replay startup transition</span>
+              </div>
+              <button type="button" class="ps5_secondary_pill compact" id="panel_replay_intro_btn">
+                Replay
+              </button>
+            </div>
+          </section>
+
+          <!-- Portfolio Info & Verified Contact -->
+          <section class="panel_section">
+            <h3 class="panel_section_title">Contact &amp; Documents</h3>
+            <div class="panel_info_box">
+              <a href="mailto:muhammedusametoktas@gmail.com" class="panel_contact_link">muhammedusametoktas@gmail.com</a>
+              <a href="https://www.muhammedusametoktas.com" target="_blank" rel="noopener noreferrer" class="panel_contact_link">www.muhammedusametoktas.com</a>
+              <div class="panel_pdf_row">
+                <a
+                  href="/portfolio/Muhammed-Usame-Toktas-CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ps5_secondary_pill compact panel_cv_btn"
+                >
+                  Open CV (PDF)
+                </a>
+                <a
+                  href="/portfolio/MUT-Portfolio.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ps5_secondary_pill compact panel_cv_btn"
+                >
+                  Portfolio (PDF)
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <!-- =========================================================================
+         4. PROJECT DETAIL HUB MODAL
+         ========================================================================= -->
+    <div class="console_project_modal" id="console_project_modal" aria-hidden="true" role="dialog" aria-label="Project details">
+      <div class="modal_backdrop" id="modal_backdrop"></div>
+      <div class="modal_container">
+        <button type="button" class="modal_close_btn" id="modal_close_btn" aria-label="Close project details">
+          <span>Close</span>
+          <kbd>Esc</kbd>
+        </button>
+        <div class="modal_scrollable" id="modal_scrollable">
+          <!-- Populated by main.js -->
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

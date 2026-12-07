@@ -1,0 +1,959 @@
+/**
+ * MUT Console Interface Runtime
+ * Muhammed Usame Toktaş — Game Designer & Indie Game Developer
+ */
+import './style.css';
+import { audioManager } from './systems/audio-manager.js';
+import { PROJECTS_DATA, CATEGORIES } from './data/projects.js';
+
+// Boot & Intro Elements
+const consoleIntro = document.getElementById('console_intro');
+const consoleUi = document.getElementById('console_ui');
+
+// Top Bar Elements
+const tabIndicator = document.getElementById('tab_indicator');
+const tabs = Array.from(document.querySelectorAll('.tab'));
+const timeEl = document.getElementById('time');
+const l1Btn = document.querySelector('.l1_icon');
+const r1Btn = document.querySelector('.r1_icon');
+const profileBtn = document.getElementById('profileBtn');
+
+// Home Carousel & Lower Overview Elements
+const gamesSlider = document.getElementById('games_slider');
+const gameBg = document.getElementById('game_bg');
+const gamePlayTime = document.getElementById('game_play_time');
+const gameName = document.getElementById('game_name');
+const gameSummary = document.getElementById('game_summary');
+const gameStartBtn = document.getElementById('game_start_button');
+const actionDetailsBtn = document.getElementById('actionDetailsBtn');
+
+const cardRoleValue = document.getElementById('card_role_value');
+const cardFormatValue = document.getElementById('card_format_value');
+const cardCategorySub = document.getElementById('card_category_sub');
+const cardStatusValue = document.getElementById('card_status_value');
+const cardStatusNote = document.getElementById('card_status_note');
+
+// Projects Library Elements
+const libraryFilters = document.getElementById('library_filters');
+const storeCardsGrid = document.getElementById('store_cards_grid');
+
+// Control Center Drawer Elements
+const mutControlPanel = document.getElementById('mut_control_panel');
+const panelBackdrop = document.getElementById('panel_backdrop');
+const panelCloseBtn = document.getElementById('panel_close_btn');
+const shortcutTiles = document.querySelectorAll('.shortcut_tile');
+const panelSoundToggle = document.getElementById('panel_sound_toggle');
+const panelVolumeSlider = document.getElementById('panel_volume_slider');
+const panelReplayIntroBtn = document.getElementById('panel_replay_intro_btn');
+
+// Cross-Section Navigation Buttons
+const accountViewBioBtn = document.getElementById('account_view_bio_btn');
+const aboutJumpConnectBtn = document.getElementById('about_jump_connect_btn');
+const aboutOpenPtgBtn = document.getElementById('about_open_ptg_btn');
+const aboutOpenCommunityBtn = document.getElementById('about_open_community_btn');
+const ctaHomeJumpBtn = document.getElementById('cta_home_jump_btn');
+const ctaProjectsJumpBtn = document.getElementById('cta_projects_jump_btn');
+
+// Who I Am Active Cinematic Camera Elements
+const fgAboutContent = document.getElementById('fg_about');
+const aboutCameraRig = document.getElementById('about_camera_rig');
+const aboutBgPhoto = document.getElementById('about_bg_photo');
+const aboutBgGlow = document.getElementById('about_bg_glow');
+const cineChapterRail = document.getElementById('cine_chapter_rail');
+const cineChapterDots = Array.from(document.querySelectorAll('.cine_dot'));
+const cineActs = Array.from(document.querySelectorAll('.cine_act'));
+
+// Project Details Modal Elements
+const consoleProjectModal = document.getElementById('console_project_modal');
+const modalBackdrop = document.getElementById('modal_backdrop');
+const modalCloseBtn = document.getElementById('modal_close_btn');
+const modalScrollable = document.getElementById('modal_scrollable');
+
+// Application State
+let selectedProjectIndex = 0;
+let currentTabIndex = 0;
+let activeLibraryCategory = 'All';
+let introTimerA = null;
+let introTimerB = null;
+let introTimerC = null;
+
+// =========================================================================
+// 1. ICONIC AUTOMATIC OPENING ANIMATION & SOUND TRANSITION (ZERO CLICK GATE)
+// =========================================================================
+function initIntro(isReplay = false) {
+  clearTimeout(introTimerA);
+  clearTimeout(introTimerB);
+  clearTimeout(introTimerC);
+
+  // Immediately prepare the Home interface underneath the intro overlay
+  if (consoleUi) {
+    consoleUi.style.display = 'block';
+    consoleUi.classList.remove('entering');
+  }
+  const homeTab = document.getElementById('tab_home_btn');
+  currentTabIndex = 0;
+  switchTabs('bg_home', 'fg_home', homeTab, false);
+
+  if (!consoleIntro) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    consoleIntro.style.display = 'none';
+    return;
+  }
+
+  // Restart all CSS intro animations cleanly when replayed
+  if (isReplay) {
+    const logoNode = consoleIntro.querySelector('.initial_logo');
+    if (logoNode) {
+      const clone = logoNode.cloneNode(true);
+      logoNode.replaceWith(clone);
+    }
+    const aperture = consoleIntro.querySelector('.intro_aperture');
+    if (aperture) {
+      const clone = aperture.cloneNode(true);
+      aperture.replaceWith(clone);
+    }
+  }
+
+  consoleIntro.style.display = 'flex';
+  consoleIntro.classList.remove('leaving');
+  document.body.classList.remove('is_booting');
+
+  // Trigger opening startup sound immediately (arms cleanly if browser blocks cold autoplay)
+  audioManager.playStartup();
+
+  const soundHint = document.getElementById('intro_sound_hint');
+  if (soundHint) {
+    soundHint.classList.remove('visible');
+    // Only display the quiet sound hint if the browser actually suspended autoplay
+    setTimeout(() => {
+      if (
+        consoleIntro &&
+        consoleIntro.style.display !== 'none' &&
+        !consoleIntro.classList.contains('leaving') &&
+        audioManager.isAutoplayBlocked() &&
+        !audioManager.isMuted
+      ) {
+        soundHint.classList.add('visible');
+      }
+    }, 180);
+  }
+
+  // Show the full MUT emblem draw + sheen + creator typography, then sweep & dissolve into Home
+  introTimerA = setTimeout(() => {
+    if (soundHint) soundHint.classList.remove('visible');
+    audioManager.cancelPendingStartup();
+    document.body.classList.add('is_booting');
+    consoleIntro.classList.add('leaving');
+
+    if (consoleUi) {
+      consoleUi.classList.add('entering');
+    }
+
+    introTimerB = setTimeout(() => {
+      consoleIntro.style.display = 'none';
+      consoleIntro.classList.remove('leaving');
+    }, 720);
+
+    introTimerC = setTimeout(() => {
+      document.body.classList.remove('is_booting');
+      if (consoleUi) consoleUi.classList.remove('entering');
+    }, 950);
+  }, 1900);
+}
+
+// =========================================================================
+// 2. REAL-TIME CLOCK
+// =========================================================================
+function updateClock() {
+  const now = new Date();
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  if (timeEl) timeEl.textContent = `${hours}:${minutes}`;
+}
+
+function startClock() {
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
+// =========================================================================
+// 3. TOP BAR TABS & PRECISION UNDERLINE INDICATOR
+// =========================================================================
+function positionTabIndicator(activeEl) {
+  if (!tabIndicator || !activeEl) return;
+  const inset = 14;
+  const width = Math.max(24, activeEl.offsetWidth - inset * 2);
+  const left = activeEl.offsetLeft + inset;
+  tabIndicator.style.left = `${left}px`;
+  tabIndicator.style.width = `${width}px`;
+}
+
+function switchTabs(bgId, fgId, tabEl, playSound = true) {
+  if (playSound) audioManager.playSelect();
+
+  document.querySelectorAll('.tab_content').forEach((el) => {
+    el.style.display = 'none';
+  });
+
+  const bgEl = document.getElementById(bgId);
+  const fgEl = document.getElementById(fgId);
+
+  if (bgEl) bgEl.style.display = 'block';
+  if (fgEl) fgEl.style.display = 'flex';
+
+  tabs.forEach((t) => t.classList.remove('active'));
+  if (tabEl) {
+    tabEl.classList.add('active');
+    const idx = tabs.indexOf(tabEl);
+    if (idx !== -1) currentTabIndex = idx;
+    requestAnimationFrame(() => positionTabIndicator(tabEl));
+  }
+
+  if (cineChapterRail) {
+    const showRail = fgId === 'fg_about';
+    cineChapterRail.classList.toggle('visible', showRail);
+    cineChapterRail.setAttribute('aria-hidden', String(!showRail));
+  }
+
+  if (fgId === 'fg_about' && fgAboutContent) {
+    fgAboutContent.scrollTop = 0;
+    startAboutCamera();
+  } else {
+    stopAboutCamera();
+  }
+}
+
+function navigateToTabById(tabId) {
+  const target = document.getElementById(tabId);
+  if (!target) return;
+  switchTabs(target.dataset.bg, target.dataset.fg, target);
+}
+
+function initTabs() {
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      switchTabs(tab.dataset.bg, tab.dataset.fg, tab);
+    });
+  });
+
+  if (l1Btn) {
+    l1Btn.addEventListener('click', () => {
+      const prevIdx = (currentTabIndex - 1 + tabs.length) % tabs.length;
+      const target = tabs[prevIdx];
+      if (target) switchTabs(target.dataset.bg, target.dataset.fg, target);
+    });
+  }
+
+  if (r1Btn) {
+    r1Btn.addEventListener('click', () => {
+      const nextIdx = (currentTabIndex + 1) % tabs.length;
+      const target = tabs[nextIdx];
+      if (target) switchTabs(target.dataset.bg, target.dataset.fg, target);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    const active = tabs[currentTabIndex];
+    if (active) positionTabIndicator(active);
+  });
+}
+
+// =========================================================================
+// 4. HOME CAROUSEL & ACTIVE PROJECT STAGE
+// =========================================================================
+function initCarousel() {
+  if (!gamesSlider) return;
+  gamesSlider.innerHTML = '';
+
+  PROJECTS_DATA.forEach((project, index) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `game_card ${index === selectedProjectIndex ? 'is-custom-selected' : ''}`;
+    card.style.backgroundImage = `url('${project.art}')`;
+    card.setAttribute('aria-label', `${project.title} — ${project.subtitle}`);
+
+    card.innerHTML = `
+      <div class="card_title_overlay">
+        <span class="card_tag">${project.category}</span>
+        <span class="card_name">${project.title}</span>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      if (selectedProjectIndex === index) {
+        openProjectHub(project.id);
+      } else {
+        selectProject(index);
+      }
+    });
+
+    gamesSlider.appendChild(card);
+  });
+
+  updateHomeStage(false);
+}
+
+function selectProject(index) {
+  selectedProjectIndex = index;
+  audioManager.playNavTick();
+
+  const cards = gamesSlider.querySelectorAll('.game_card');
+  let activeCard = null;
+  cards.forEach((card, idx) => {
+    const isSelected = idx === index;
+    card.classList.toggle('is-custom-selected', isSelected);
+    if (isSelected) activeCard = card;
+  });
+
+  // Scroll ONLY the carousel track internally — NEVER scroll the page itself
+  const gamesList = gamesSlider.parentElement;
+  if (activeCard && gamesList) {
+    requestAnimationFrame(() => {
+      const maxLeft = Math.max(0, gamesList.scrollWidth - gamesList.clientWidth);
+      const desiredLeft = activeCard.offsetLeft - gamesList.clientWidth / 2 + activeCard.offsetWidth / 2;
+      const clampedLeft = Math.max(0, Math.min(maxLeft, desiredLeft));
+      gamesList.scrollTo({ left: clampedLeft, behavior: 'smooth' });
+    });
+  }
+
+  updateHomeStage(true);
+}
+
+function updateHomeStage(animate = true) {
+  const project = PROJECTS_DATA[selectedProjectIndex];
+  if (!project) return;
+
+  if (gameBg) {
+    gameBg.style.backgroundImage = `url('${project.art}')`;
+    gameBg.classList.remove('game_bg_anim');
+    void gameBg.offsetWidth;
+    gameBg.classList.add('game_bg_anim');
+  }
+
+  if (gamePlayTime) gamePlayTime.textContent = project.subtitle;
+  if (gameName) gameName.textContent = project.title;
+  if (gameSummary) gameSummary.textContent = project.shortDesc;
+
+  if (cardRoleValue) cardRoleValue.textContent = project.roles;
+  if (cardFormatValue) cardFormatValue.textContent = project.format;
+  if (cardCategorySub) cardCategorySub.textContent = project.category;
+  if (cardStatusValue) cardStatusValue.textContent = project.status;
+  if (cardStatusNote) {
+    cardStatusNote.textContent = project.isPlaceholder
+      ? 'Ready for project entries'
+      : 'Featured concept';
+  }
+
+  if (animate && gameName) {
+    const targets = [gamePlayTime, gameName, gameSummary];
+    targets.forEach((el) => {
+      if (!el) return;
+      el.classList.remove('hero_animate');
+      void el.offsetWidth;
+      el.classList.add('hero_animate');
+    });
+  }
+}
+
+// =========================================================================
+// 5. PROJECTS LIBRARY & CATEGORY FILTERS
+// =========================================================================
+function initLibrary() {
+  if (libraryFilters) {
+    libraryFilters.innerHTML = '';
+    CATEGORIES.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `filter_pill ${cat === activeLibraryCategory ? 'active' : ''}`;
+      btn.textContent = cat;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(cat === activeLibraryCategory));
+
+      btn.addEventListener('click', () => {
+        activeLibraryCategory = cat;
+        audioManager.playNavTick();
+        libraryFilters.querySelectorAll('.filter_pill').forEach((p) => {
+          const active = p.textContent === cat;
+          p.classList.toggle('active', active);
+          p.setAttribute('aria-selected', String(active));
+        });
+        renderLibraryGrid();
+      });
+
+      libraryFilters.appendChild(btn);
+    });
+  }
+
+  renderLibraryGrid();
+}
+
+function renderLibraryGrid() {
+  if (!storeCardsGrid) return;
+  storeCardsGrid.innerHTML = '';
+
+  const filtered =
+    activeLibraryCategory === 'All'
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.category === activeLibraryCategory);
+
+  filtered.forEach((project) => {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'store_item_tile';
+    tile.style.backgroundImage = `url('${project.art}')`;
+    tile.setAttribute('aria-label', `Open ${project.title}`);
+
+    tile.innerHTML = `
+      <span class="tile_status_chip">${project.status}</span>
+      <div class="card_title_overlay">
+        <span class="card_tag">${project.subtitle}</span>
+        <span class="card_name">${project.title}</span>
+      </div>
+    `;
+
+    tile.addEventListener('click', () => openProjectHub(project.id));
+    storeCardsGrid.appendChild(tile);
+  });
+}
+
+// =========================================================================
+// 6. PROJECT DETAIL HUB MODAL
+// =========================================================================
+function openProjectHub(projectId) {
+  const project = PROJECTS_DATA.find((p) => p.id === projectId) || PROJECTS_DATA[0];
+  if (!consoleProjectModal || !modalScrollable) return;
+
+  audioManager.playOpenHub();
+
+  const highlightsHTML = project.highlights
+    .map(
+      (item) => `
+      <div class="highlight_tile">
+        <h4>${item.label}</h4>
+        <p>${item.detail}</p>
+      </div>
+    `
+    )
+    .join('');
+
+  const galleryItems = Array.isArray(project.gallery) && project.gallery.length > 0 ? project.gallery : [];
+  const galleryHTML =
+    galleryItems.length > 1
+      ? `
+      <div class="modal_gallery_section">
+        <span class="modal_gallery_label">Gallery (${galleryItems.length} works)</span>
+        <div class="modal_gallery_strip">
+          ${galleryItems
+            .map(
+              (img, idx) => `
+              <button
+                type="button"
+                class="modal_thumb_btn ${idx === 0 ? 'active' : ''}"
+                data-gallery-src="${img.src}"
+                data-gallery-caption="${img.caption}"
+                title="${img.caption}"
+              >
+                <img src="${img.src}" alt="${img.caption}" />
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+      </div>
+    `
+      : '';
+
+  modalScrollable.innerHTML = `
+    <div class="modal_hero_banner" id="modal_hero_banner" style="background-image: url('${project.art}')"></div>
+    <div class="modal_body">
+      <div>
+        <span class="section_eyebrow">${project.category} · ${project.status}</span>
+        <h2 class="modal_hero_title">${project.title}</h2>
+        <p class="modal_hero_sub" id="modal_hero_caption">${project.subtitle}</p>
+      </div>
+
+      <p class="modal_desc">${project.fullDesc}</p>
+
+      <div class="modal_specs_grid">
+        <div class="spec_item">
+          <span class="k">Role &amp; Focus</span>
+          <span class="v">${project.roles}</span>
+        </div>
+        <div class="spec_item">
+          <span class="k">Format</span>
+          <span class="v">${project.format}</span>
+        </div>
+        <div class="spec_item">
+          <span class="k">Status</span>
+          <span class="v">${project.status}</span>
+        </div>
+      </div>
+
+      <div class="modal_highlights_grid">
+        ${highlightsHTML}
+      </div>
+
+      ${galleryHTML}
+    </div>
+  `;
+
+  // Wire up interactive gallery thumbnail switching
+  const heroBanner = modalScrollable.querySelector('#modal_hero_banner');
+  const heroCaption = modalScrollable.querySelector('#modal_hero_caption');
+  const thumbBtns = modalScrollable.querySelectorAll('.modal_thumb_btn');
+  thumbBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      audioManager.playNavTick();
+      thumbBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (heroBanner) heroBanner.style.backgroundImage = `url('${btn.dataset.gallerySrc}')`;
+      if (heroCaption && btn.dataset.galleryCaption) heroCaption.textContent = btn.dataset.galleryCaption;
+    });
+  });
+
+  modalScrollable.scrollTop = 0;
+  consoleProjectModal.classList.add('open');
+  consoleProjectModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeProjectHub() {
+  if (!consoleProjectModal || !consoleProjectModal.classList.contains('open')) return;
+  consoleProjectModal.classList.remove('open');
+  consoleProjectModal.setAttribute('aria-hidden', 'true');
+  audioManager.playBack();
+}
+
+// =========================================================================
+// 7. MUT CONTROL CENTER & QUICK MENU PANEL
+// =========================================================================
+function openMutControlPanel() {
+  if (!mutControlPanel) return;
+  mutControlPanel.classList.add('open');
+  mutControlPanel.setAttribute('aria-hidden', 'false');
+  audioManager.playOpenHub();
+}
+
+function closeMutControlPanel() {
+  if (!mutControlPanel || !mutControlPanel.classList.contains('open')) return;
+  mutControlPanel.classList.remove('open');
+  mutControlPanel.setAttribute('aria-hidden', 'true');
+  audioManager.playBack();
+}
+
+function toggleMutControlPanel() {
+  if (!mutControlPanel) return;
+  if (mutControlPanel.classList.contains('open')) {
+    closeMutControlPanel();
+  } else {
+    openMutControlPanel();
+  }
+}
+
+function initControlPanel() {
+  if (profileBtn) {
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMutControlPanel();
+    });
+  }
+
+  if (panelCloseBtn) panelCloseBtn.addEventListener('click', closeMutControlPanel);
+  if (panelBackdrop) panelBackdrop.addEventListener('click', closeMutControlPanel);
+
+  shortcutTiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const targetTabId = tile.dataset.nav;
+      closeMutControlPanel();
+      navigateToTabById(targetTabId);
+    });
+  });
+
+  if (panelSoundToggle) {
+    panelSoundToggle.classList.toggle('active', !audioManager.isMuted);
+    panelSoundToggle.addEventListener('click', () => {
+      audioManager.unlock();
+      const muted = audioManager.toggleMute();
+      panelSoundToggle.classList.toggle('active', !muted);
+    });
+  }
+
+  if (panelVolumeSlider) {
+    panelVolumeSlider.value = String(Math.round(audioManager.volume * 100));
+    panelVolumeSlider.addEventListener('input', (e) => {
+      audioManager.unlock();
+      audioManager.setVolume(parseFloat(e.target.value) / 100);
+    });
+  }
+
+  if (panelReplayIntroBtn) {
+    panelReplayIntroBtn.addEventListener('click', () => {
+      closeMutControlPanel();
+      initIntro(true);
+    });
+  }
+}
+
+// =========================================================================
+// 8. ACTIVE CINEMATIC 3D / 2.5D / 2D PARALLAX CAMERA FOR "WHO I AM"
+//    Uses static pre-measured layout coordinates to guarantee zero bottom-edge
+//    scroll feedback or rubber-band glitches.
+// =========================================================================
+const cameraState = {
+  rafId: null,
+  isRunning: false,
+  targetScroll: 0,
+  smoothScroll: 0,
+  targetMouseX: 0,
+  targetMouseY: 0,
+  smoothMouseX: 0,
+  smoothMouseY: 0,
+  layers: [],
+  actCenters: [],
+  maxScroll: 1,
+  reducedMotion: false
+};
+
+function getStaticOffsetTop(el, container) {
+  let top = 0;
+  let node = el;
+  while (node && node !== container) {
+    top += node.offsetTop;
+    node = node.offsetParent;
+  }
+  return top;
+}
+
+function measureCameraLayout() {
+  if (!fgAboutContent || !aboutCameraRig) return;
+
+  // Temporarily neutralize stage & layer transforms for exact static measurement
+  aboutCameraRig.style.transform = 'none';
+  if (cameraState.visualStages) {
+    cameraState.visualStages.forEach((stage) => {
+      stage.style.transform = 'none';
+    });
+  }
+  cameraState.layers.forEach((item) => {
+    item.el.style.transform = 'none';
+  });
+
+  cameraState.maxScroll = Math.max(1, fgAboutContent.scrollHeight - fgAboutContent.clientHeight);
+
+  cameraState.layers.forEach((item) => {
+    const top = getStaticOffsetTop(item.el, fgAboutContent);
+    item.staticCenterY = top + item.el.offsetHeight * 0.5;
+  });
+
+  cameraState.actCenters = cineActs.map((act) => {
+    const top = getStaticOffsetTop(act, fgAboutContent);
+    return top + act.offsetHeight * 0.35;
+  });
+}
+
+function updateActiveChapterDot(scrollY) {
+  if (!fgAboutContent || cameraState.actCenters.length === 0 || cineChapterDots.length === 0) return;
+
+  const viewportFocus = scrollY + fgAboutContent.clientHeight * 0.42;
+  let activeIdx = 0;
+  let minDist = Infinity;
+
+  cameraState.actCenters.forEach((actY, idx) => {
+    const dist = Math.abs(actY - viewportFocus);
+    if (dist < minDist) {
+      minDist = dist;
+      activeIdx = idx;
+    }
+  });
+
+  cineChapterDots.forEach((dot, idx) => {
+    dot.classList.toggle('active', idx === activeIdx);
+  });
+}
+
+function renderCameraFrame() {
+  if (!cameraState.isRunning || !fgAboutContent || !aboutCameraRig) return;
+
+  const maxScroll = cameraState.maxScroll;
+  const rawScroll = fgAboutContent.scrollTop;
+  // Strictly clamp targetScroll to [0, maxScroll] to ignore trackpad overscroll bounce
+  cameraState.targetScroll = Math.max(0, Math.min(maxScroll, rawScroll));
+
+  // Smooth inertial damping (cinema gimbal feel)
+  cameraState.smoothScroll += (cameraState.targetScroll - cameraState.smoothScroll) * 0.13;
+  cameraState.smoothScroll = Math.max(0, Math.min(maxScroll, cameraState.smoothScroll));
+  cameraState.smoothMouseX += (cameraState.targetMouseX - cameraState.smoothMouseX) * 0.065;
+  cameraState.smoothMouseY += (cameraState.targetMouseY - cameraState.smoothMouseY) * 0.065;
+
+  const scrollTop = cameraState.smoothScroll;
+  const progress = maxScroll > 0 ? scrollTop / maxScroll : 0;
+  const velocity = Math.max(-1, Math.min(1, (cameraState.targetScroll - cameraState.smoothScroll) / 280));
+
+  // Smoothly dampen 3D rig tilt near the very bottom so the ending never jitters
+  const bottomDamp = Math.min(1, Math.max(0, (maxScroll - scrollTop) / 280));
+  const mx = cameraState.smoothMouseX;
+  const my = cameraState.smoothMouseY;
+
+  // 1. Cinema Backdrop Dolly & Pan (Sci-Fi 3D Environment Horizon)
+  if (aboutBgPhoto) {
+    const bgScale = 1.08 + progress * 0.14;
+    const bgPanX = -progress * 44 - mx * 18;
+    const bgPanY = -progress * 68 - my * 14;
+    aboutBgPhoto.style.transform = `translate3d(${bgPanX.toFixed(1)}px, ${bgPanY.toFixed(1)}px, 0) scale(${bgScale.toFixed(3)})`;
+  }
+
+  if (aboutBgGlow) {
+    const glowX = -progress * 140 + mx * 40;
+    const glowY = progress * 160 + my * 30;
+    aboutBgGlow.style.transform = `translate3d(${glowX.toFixed(1)}px, ${glowY.toFixed(1)}px, 0)`;
+  }
+
+  // 2. Keep master rig flat in 2D hit-test space so ALL buttons & PDF links stay 100% clickable,
+  //    and apply dramatic 3D gimbal tilt directly to visual diorama stages + layers!
+  aboutCameraRig.style.transform = 'none';
+
+  const stagePitchX = (Math.sin(progress * Math.PI * 2.5) * 2.2 - velocity * 3.0 - my * 2.4) * bottomDamp;
+  const stageYawY = (Math.sin(progress * Math.PI * 2) * 2.0 + mx * 3.2) * (0.35 + 0.65 * bottomDamp);
+
+  if (cameraState.visualStages) {
+    cameraState.visualStages.forEach((stage) => {
+      stage.style.transform = `rotateX(${stagePitchX.toFixed(2)}deg) rotateY(${stageYawY.toFixed(2)}deg)`;
+    });
+  }
+
+  // 3. Per-Layer 3D / 2.5D / 2D Multi-Plane Parallax (Pure Static-Layout Math)
+  const vh = fgAboutContent.clientHeight || window.innerHeight;
+  const centerY = scrollTop + vh * 0.5;
+
+  cameraState.layers.forEach((item) => {
+    const rel = Math.max(-1.15, Math.min(1.15, (item.staticCenterY - centerY) / vh));
+
+    const y = rel * item.speedY * 300 + my * (item.z * 0.12);
+    const x = rel * item.speedX + mx * (item.z * 0.2);
+    const rx = rel * item.rotX - my * (item.rotX !== 0 ? 3.2 : 0.7);
+    const ry = rel * item.rotY + mx * (item.rotY !== 0 ? 4.2 : 0.9);
+
+    item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${item.z}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  });
+
+  updateActiveChapterDot(scrollTop);
+
+  cameraState.rafId = requestAnimationFrame(renderCameraFrame);
+}
+
+function startAboutCamera() {
+  if (!fgAboutContent || !aboutCameraRig) return;
+
+  requestAnimationFrame(() => {
+    measureCameraLayout();
+    cameraState.targetScroll = Math.max(0, Math.min(cameraState.maxScroll, fgAboutContent.scrollTop));
+    cameraState.smoothScroll = cameraState.targetScroll;
+    updateActiveChapterDot(cameraState.smoothScroll);
+
+    if (cameraState.reducedMotion) return;
+    if (!cameraState.isRunning) {
+      cameraState.isRunning = true;
+      cameraState.rafId = requestAnimationFrame(renderCameraFrame);
+    }
+  });
+}
+
+function stopAboutCamera() {
+  cameraState.isRunning = false;
+  if (cameraState.rafId) {
+    cancelAnimationFrame(cameraState.rafId);
+    cameraState.rafId = null;
+  }
+}
+
+function initCinematicAboutCamera() {
+  if (!fgAboutContent || !aboutCameraRig) return;
+
+  cameraState.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Cache all 3D visual diorama stages + 3D / 2.5D / 2D parallax layers
+  cameraState.visualStages = Array.from(
+    fgAboutContent.querySelectorAll('.portrait_stage_3d, .dim_stage_visuals')
+  );
+  cameraState.layers = Array.from(fgAboutContent.querySelectorAll('[data-cam-layer]')).map((el) => ({
+    el,
+    speedY: parseFloat(el.dataset.speedY || '0'),
+    speedX: parseFloat(el.dataset.speedX || '0'),
+    rotX: parseFloat(el.dataset.rotX || '0'),
+    rotY: parseFloat(el.dataset.rotY || '0'),
+    z: parseFloat(el.dataset.z || '0'),
+    staticCenterY: 0
+  }));
+
+  // Re-measure static layout cleanly on window resize
+  window.addEventListener(
+    'resize',
+    () => {
+      if (currentTabIndex === 1) measureCameraLayout();
+    },
+    { passive: true }
+  );
+
+  // Track subtle pointer gaze for live active camera feel
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!cameraState.isRunning) return;
+      cameraState.targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      cameraState.targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    },
+    { passive: true }
+  );
+
+  // Also update active dot on scroll when reduced-motion is enabled
+  fgAboutContent.addEventListener(
+    'scroll',
+    () => {
+      if (cameraState.reducedMotion) updateActiveChapterDot(fgAboutContent.scrollTop);
+    },
+    { passive: true }
+  );
+
+  // Interactive Chapter Rail Navigation
+  cineChapterDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const actEl = document.getElementById(dot.dataset.act);
+      if (actEl) {
+        audioManager.playNavTick();
+        const targetTop = Math.max(0, getStaticOffsetTop(actEl, fgAboutContent) - 24);
+        fgAboutContent.scrollTo({ top: targetTop, behavior: 'smooth' });
+      }
+    });
+  });
+}
+
+// =========================================================================
+// 9. EVENT LISTENERS & KEYBOARD CONTROLS
+// =========================================================================
+function initEvents() {
+  // Quietly unlock Web Audio on first user interaction (zero click-to-enter barrier)
+  const unlockOnce = () => {
+    audioManager.unlock();
+    const soundHint = document.getElementById('intro_sound_hint');
+    if (soundHint) soundHint.classList.remove('visible');
+    window.removeEventListener('pointerdown', unlockOnce);
+    window.removeEventListener('click', unlockOnce);
+    window.removeEventListener('touchstart', unlockOnce);
+    window.removeEventListener('keydown', unlockOnce);
+  };
+  window.addEventListener('pointerdown', unlockOnce, { passive: true });
+  window.addEventListener('click', unlockOnce, { passive: true });
+  window.addEventListener('touchstart', unlockOnce, { passive: true });
+  window.addEventListener('keydown', unlockOnce, { passive: true });
+
+  if (gameStartBtn) {
+    gameStartBtn.addEventListener('click', () => {
+      const active = PROJECTS_DATA[selectedProjectIndex];
+      if (active) openProjectHub(active.id);
+    });
+  }
+
+  if (actionDetailsBtn) {
+    actionDetailsBtn.addEventListener('click', () => {
+      const active = PROJECTS_DATA[selectedProjectIndex];
+      if (active) openProjectHub(active.id);
+    });
+  }
+
+  if (accountViewBioBtn) {
+    accountViewBioBtn.addEventListener('click', () => navigateToTabById('tab_about_btn'));
+  }
+
+  if (aboutJumpConnectBtn) {
+    aboutJumpConnectBtn.addEventListener('click', () => {
+      const connectAct = document.getElementById('act_connect');
+      if (connectAct && fgAboutContent) {
+        audioManager.playSelect();
+        const targetTop = Math.max(0, getStaticOffsetTop(connectAct, fgAboutContent) - 24);
+        fgAboutContent.scrollTo({ top: targetTop, behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (aboutOpenPtgBtn) {
+    aboutOpenPtgBtn.addEventListener('click', () => openProjectHub('part-time-guards'));
+  }
+
+  if (aboutOpenCommunityBtn) {
+    aboutOpenCommunityBtn.addEventListener('click', () => navigateToTabById('tab_friends_btn'));
+  }
+
+  if (ctaHomeJumpBtn) {
+    ctaHomeJumpBtn.addEventListener('click', () => navigateToTabById('tab_home_btn'));
+  }
+
+  if (ctaProjectsJumpBtn) {
+    ctaProjectsJumpBtn.addEventListener('click', () => navigateToTabById('tab_store_btn'));
+  }
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectHub);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeProjectHub);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (mutControlPanel && mutControlPanel.classList.contains('open')) {
+        closeMutControlPanel();
+        return;
+      }
+      if (consoleProjectModal && consoleProjectModal.classList.contains('open')) {
+        closeProjectHub();
+        return;
+      }
+    }
+
+    if (
+      (mutControlPanel && mutControlPanel.classList.contains('open')) ||
+      (consoleProjectModal && consoleProjectModal.classList.contains('open'))
+    ) {
+      return;
+    }
+
+    if (consoleUi && consoleUi.style.display === 'block') {
+      // Quick shortcut to toggle MUT menu
+      if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        toggleMutControlPanel();
+        return;
+      }
+
+      // Carousel navigation when Home tab is active
+      if (currentTabIndex === 0) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          selectProject((selectedProjectIndex + 1) % PROJECTS_DATA.length);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          selectProject((selectedProjectIndex - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length);
+        } else if (e.key === 'Enter' && document.activeElement === document.body) {
+          const active = PROJECTS_DATA[selectedProjectIndex];
+          if (active) openProjectHub(active.id);
+        }
+      }
+    }
+  });
+}
+
+// =========================================================================
+// 10. BOOTSTRAP
+// =========================================================================
+function bootstrap() {
+  initIntro();
+  startClock();
+  initTabs();
+  initCarousel();
+  initLibrary();
+  initControlPanel();
+  initCinematicAboutCamera();
+  initEvents();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
+}
