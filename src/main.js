@@ -5,6 +5,12 @@
 import './style.css';
 import { audioManager } from './systems/audio-manager.js';
 import { PROJECTS_DATA, CATEGORIES } from './data/projects.js';
+import {
+  DOTTOPUS_COMMUNITY,
+  EVENTS_DATA,
+  EVENT_CATEGORIES,
+  EVENT_YEARS
+} from './data/events.js';
 
 // Boot & Intro Elements
 const consoleIntro = document.getElementById('console_intro');
@@ -36,6 +42,14 @@ const cardStatusNote = document.getElementById('card_status_note');
 // Projects Library Elements
 const libraryFilters = document.getElementById('library_filters');
 const storeCardsGrid = document.getElementById('store_cards_grid');
+
+// Community & Dottopus Events Archive Elements
+const communityCapabilities = document.getElementById('community_capabilities');
+const communityLinksRow = document.getElementById('community_links_row');
+const eventsYearFilters = document.getElementById('events_year_filters');
+const eventsCategoryFilters = document.getElementById('events_category_filters');
+const eventsArchiveGrid = document.getElementById('events_archive_grid');
+const eventsCountBadge = document.getElementById('events_count_badge');
 
 // Control Center Drawer Elements
 const mutControlPanel = document.getElementById('mut_control_panel');
@@ -73,6 +87,8 @@ const modalScrollable = document.getElementById('modal_scrollable');
 let selectedProjectIndex = 0;
 let currentTabIndex = 0;
 let activeLibraryCategory = 'All';
+let activeEventYear = 'All';
+let activeEventCategory = 'All';
 let introTimerA = null;
 let introTimerB = null;
 let introTimerC = null;
@@ -526,6 +542,322 @@ function closeProjectHub() {
 }
 
 // =========================================================================
+// 6B. COMMUNITY & DOTTOPUS EVENTS ARCHIVE (24 ORGANIZED EVENTS)
+// =========================================================================
+function getFilteredEvents() {
+  return EVENTS_DATA.filter((ev) => {
+    const matchYear = activeEventYear === 'All' || ev.year === activeEventYear;
+    const matchCategory = activeEventCategory === 'All' || ev.category === activeEventCategory;
+    return matchYear && matchCategory;
+  });
+}
+
+function getCommunityLinkIcon(label) {
+  switch (label) {
+    case 'LinkedIn':
+      return `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>`;
+    case 'Instagram':
+      return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+    case 'itch.io':
+      return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="3"/><line x1="7.5" y1="12.5" x2="10.5" y2="12.5"/><line x1="9" y1="11" x2="9" y2="14"/><circle cx="15.5" cy="11.5" r="0.8" fill="currentColor"/><circle cx="17.2" cy="13.2" r="0.8" fill="currentColor"/></svg>`;
+    case 'Global Game Jam':
+      return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>`;
+    case 'Fiuby':
+      return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"/><circle cx="12" cy="12" r="2.5"/></svg>`;
+    default:
+      return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>`;
+  }
+}
+
+function initEventsArchive() {
+  // 1. Render Dottopus production capabilities
+  if (communityCapabilities) {
+    communityCapabilities.innerHTML = DOTTOPUS_COMMUNITY.capabilities
+      .map((cap) => `<span class="capability_chip">${cap}</span>`)
+      .join('');
+  }
+
+  // 2. Render all 6 verified Dottopus community links
+  if (communityLinksRow) {
+    communityLinksRow.innerHTML = DOTTOPUS_COMMUNITY.links
+      .map(
+        (item) => `
+        <a
+          href="${item.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="community_link_pill"
+          title="${item.label} — ${item.handle}"
+        >
+          <span class="c_link_icon">${getCommunityLinkIcon(item.label)}</span>
+          <span class="c_link_label">${item.label}</span>
+          <svg class="c_link_ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </a>
+      `
+      )
+      .join('');
+  }
+
+  // 3. Year Filter Pills
+  if (eventsYearFilters) {
+    eventsYearFilters.innerHTML = '';
+    EVENT_YEARS.forEach((year) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `filter_pill ${year === activeEventYear ? 'active' : ''}`;
+      btn.textContent = year;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(year === activeEventYear));
+
+      btn.addEventListener('click', () => {
+        activeEventYear = year;
+        audioManager.playNavTick();
+        eventsYearFilters.querySelectorAll('.filter_pill').forEach((p) => {
+          const active = p.textContent === year;
+          p.classList.toggle('active', active);
+          p.setAttribute('aria-selected', String(active));
+        });
+        renderEventsGrid();
+      });
+
+      eventsYearFilters.appendChild(btn);
+    });
+  }
+
+  // 4. Category Filter Pills
+  if (eventsCategoryFilters) {
+    eventsCategoryFilters.innerHTML = '';
+    EVENT_CATEGORIES.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `filter_pill ${cat === activeEventCategory ? 'active' : ''}`;
+      btn.textContent = cat;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(cat === activeEventCategory));
+
+      btn.addEventListener('click', () => {
+        activeEventCategory = cat;
+        audioManager.playNavTick();
+        eventsCategoryFilters.querySelectorAll('.filter_pill').forEach((p) => {
+          const active = p.textContent === cat;
+          p.classList.toggle('active', active);
+          p.setAttribute('aria-selected', String(active));
+        });
+        renderEventsGrid();
+      });
+
+      eventsCategoryFilters.appendChild(btn);
+    });
+  }
+
+  renderEventsGrid();
+}
+
+function renderEventsGrid() {
+  if (!eventsArchiveGrid) return;
+  const filtered = getFilteredEvents();
+
+  if (eventsCountBadge) {
+    const label = filtered.length === 1 ? 'event' : 'events';
+    eventsCountBadge.textContent = `Showing ${filtered.length} of ${EVENTS_DATA.length} ${label}`;
+  }
+
+  eventsArchiveGrid.innerHTML = '';
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'events_empty_state';
+    empty.innerHTML = `
+      <p>No archived events match <strong>${activeEventYear}</strong> and <strong>${activeEventCategory}</strong>.</p>
+      <button type="button" class="ps5_secondary_pill compact" id="reset_events_filter_btn">Show All 24 Events</button>
+    `;
+    eventsArchiveGrid.appendChild(empty);
+
+    const resetBtn = empty.querySelector('#reset_events_filter_btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        activeEventYear = 'All';
+        activeEventCategory = 'All';
+        audioManager.playNavTick();
+        if (eventsYearFilters) {
+          eventsYearFilters.querySelectorAll('.filter_pill').forEach((p) => {
+            const active = p.textContent === 'All';
+            p.classList.toggle('active', active);
+            p.setAttribute('aria-selected', String(active));
+          });
+        }
+        if (eventsCategoryFilters) {
+          eventsCategoryFilters.querySelectorAll('.filter_pill').forEach((p) => {
+            const active = p.textContent === 'All';
+            p.classList.toggle('active', active);
+            p.setAttribute('aria-selected', String(active));
+          });
+        }
+        renderEventsGrid();
+      });
+    }
+    return;
+  }
+
+  filtered.forEach((ev) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `event_poster_card ${ev.landscape ? 'is_landscape' : ''}`;
+    card.setAttribute('aria-label', `${ev.title} (${ev.year}) — Open event details`);
+
+    card.innerHTML = `
+      <div class="event_poster_media">
+        <div class="event_poster_blur" style="background-image: url('${ev.poster}')" aria-hidden="true"></div>
+        <img
+          src="${ev.poster}"
+          alt="${ev.title} poster"
+          class="event_poster_img"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="event_poster_badges">
+          <span class="event_badge_year">${ev.year}</span>
+          <span class="event_badge_cat">${ev.categoryLabel}</span>
+        </div>
+      </div>
+      <div class="event_card_body">
+        <h3 class="event_card_title">${ev.title}</h3>
+        <p class="event_card_caption">${ev.caption}</p>
+        <div class="event_card_footer">
+          <span class="event_card_date">${ev.dateDisplay}</span>
+          <span class="event_card_more">Details →</span>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => openEventModal(ev.id));
+    eventsArchiveGrid.appendChild(card);
+  });
+}
+
+function openEventModal(eventId) {
+  const filtered = getFilteredEvents();
+  const list = filtered.some((e) => e.id === eventId) ? filtered : EVENTS_DATA;
+  const idx = list.findIndex((e) => e.id === eventId);
+  const ev = list[idx] || EVENTS_DATA[0];
+  if (!consoleProjectModal || !modalScrollable || !ev) return;
+
+  audioManager.playOpenHub();
+
+  const prevEvent = list.length > 1 ? list[(idx - 1 + list.length) % list.length] : null;
+  const nextEvent = list.length > 1 ? list[(idx + 1) % list.length] : null;
+
+  const highlightsHTML =
+    Array.isArray(ev.highlights) && ev.highlights.length > 0
+      ? `
+      <div class="modal_highlights_grid">
+        ${ev.highlights
+          .map(
+            (item) => `
+            <div class="highlight_tile">
+              <h4>${item.label}</h4>
+              <p>${item.detail}</p>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    `
+      : '';
+
+  const galleryHTML =
+    Array.isArray(ev.gallery) && ev.gallery.length > 0
+      ? `
+      <div class="modal_gallery_section">
+        <span class="modal_gallery_label">Event Photographs (${ev.gallery.length})</span>
+        <div class="modal_gallery_strip">
+          ${ev.gallery
+            .map(
+              (img) => `
+              <div class="modal_thumb_btn">
+                <img src="${img.src}" alt="${img.caption || ev.title}" />
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      </div>
+    `
+      : '';
+
+  const dateStatusNote = !ev.dateConfirmed
+    ? `<span class="spec_note">Exact date marked for archive confirmation</span>`
+    : '';
+
+  modalScrollable.innerHTML = `
+    <div class="event_modal_stage">
+      <div class="event_modal_backdrop_blur" style="background-image: url('${ev.poster}')" aria-hidden="true"></div>
+      <img src="${ev.poster}" alt="${ev.title} poster" class="event_modal_poster_full" />
+    </div>
+
+    <div class="modal_body event_modal_body">
+      <div>
+        <span class="section_eyebrow">${ev.categoryLabel} · ${ev.year} · Dottopus Archive</span>
+        <h2 class="modal_hero_title">${ev.title}</h2>
+        <p class="modal_hero_sub">“${ev.caption}”</p>
+      </div>
+
+      <p class="modal_desc">${ev.description}</p>
+
+      <div class="modal_specs_grid">
+        <div class="spec_item">
+          <span class="k">My Role</span>
+          <span class="v">${ev.role}</span>
+        </div>
+        <div class="spec_item">
+          <span class="k">Date</span>
+          <span class="v">${ev.dateDisplay}</span>
+          ${dateStatusNote}
+        </div>
+        <div class="spec_item">
+          <span class="k">Organization</span>
+          <span class="v">Dottopus · İstinye University</span>
+        </div>
+      </div>
+
+      ${highlightsHTML}
+      ${galleryHTML}
+
+      ${
+        prevEvent && nextEvent
+          ? `
+        <div class="event_modal_nav">
+          <button type="button" class="ps5_secondary_pill compact" id="event_modal_prev_btn">
+            ← ${prevEvent.title}
+          </button>
+          <span class="event_modal_counter">${idx + 1} / ${list.length}</span>
+          <button type="button" class="ps5_secondary_pill compact" id="event_modal_next_btn">
+            ${nextEvent.title} →
+          </button>
+        </div>
+      `
+          : ''
+      }
+    </div>
+  `;
+
+  const prevBtn = modalScrollable.querySelector('#event_modal_prev_btn');
+  const nextBtn = modalScrollable.querySelector('#event_modal_next_btn');
+  if (prevBtn && prevEvent) {
+    prevBtn.addEventListener('click', () => openEventModal(prevEvent.id));
+  }
+  if (nextBtn && nextEvent) {
+    nextBtn.addEventListener('click', () => openEventModal(nextEvent.id));
+  }
+
+  modalScrollable.scrollTop = 0;
+  consoleProjectModal.classList.add('open');
+  consoleProjectModal.setAttribute('aria-hidden', 'false');
+}
+
+// =========================================================================
 // 7. MUT CONTROL CENTER & QUICK MENU PANEL
 // =========================================================================
 function openMutControlPanel() {
@@ -947,6 +1279,7 @@ function bootstrap() {
   initTabs();
   initCarousel();
   initLibrary();
+  initEventsArchive();
   initControlPanel();
   initCinematicAboutCamera();
   initEvents();
