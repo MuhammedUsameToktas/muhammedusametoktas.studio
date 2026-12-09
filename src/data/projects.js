@@ -144,6 +144,7 @@ export const PROJECTS_DATA = [
     subtitle: 'Articulated Mecha Figure & Display Packaging',
     category: 'Physical Design',
     status: 'Physical Prototype',
+    showOnHome: false,
     isPlaceholder: false,
     art: './portfolio/projects/toy-boxed.jpg',
     gallery: [

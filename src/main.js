@@ -96,6 +96,7 @@ let lightboxItems = [];
 let lightboxIndex = 0;
 
 // Application State
+const HOME_PROJECTS = PROJECTS_DATA.filter((p) => p.showOnHome !== false);
 let selectedProjectIndex = 0;
 let currentTabIndex = 0;
 let activeLibraryCategory = 'All';
@@ -299,14 +300,14 @@ function initCarousel() {
   if (!gamesSlider) return;
   gamesSlider.innerHTML = '';
 
-  PROJECTS_DATA.forEach((project, index) => {
+  HOME_PROJECTS.forEach((project, index) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `game_card ${index === selectedProjectIndex ? 'is-custom-selected' : ''}`;
-    card.style.backgroundImage = `url('${project.art}')`;
     card.setAttribute('aria-label', `${project.title} — ${project.subtitle}`);
 
     card.innerHTML = `
+      <img src="${project.art}" alt="" class="tile_art_img" aria-hidden="true" />
       <div class="card_title_overlay">
         <span class="card_tag">${project.category}</span>
         <span class="card_name">${project.title}</span>
@@ -354,7 +355,7 @@ function selectProject(index) {
 }
 
 function updateHomeStage(animate = true) {
-  const project = PROJECTS_DATA[selectedProjectIndex];
+  const project = HOME_PROJECTS[selectedProjectIndex] || HOME_PROJECTS[0];
   if (!project) return;
 
   if (gameBg) {
@@ -424,10 +425,10 @@ function renderLibraryGrid() {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'store_item_tile';
-    tile.style.backgroundImage = `url('${project.art}')`;
     tile.setAttribute('aria-label', `Open ${project.title}`);
 
     tile.innerHTML = `
+      <img src="${project.art}" alt="" class="tile_art_img" aria-hidden="true" loading="lazy" />
       <span class="tile_status_chip">${project.status}</span>
       <div class="card_title_overlay">
         <span class="card_tag">${project.subtitle}</span>
@@ -1321,14 +1322,14 @@ function initEvents() {
 
   if (gameStartBtn) {
     gameStartBtn.addEventListener('click', () => {
-      const active = PROJECTS_DATA[selectedProjectIndex];
+      const active = HOME_PROJECTS[selectedProjectIndex] || HOME_PROJECTS[0];
       if (active) openProjectHub(active.id);
     });
   }
 
   if (actionDetailsBtn) {
     actionDetailsBtn.addEventListener('click', () => {
-      const active = PROJECTS_DATA[selectedProjectIndex];
+      const active = HOME_PROJECTS[selectedProjectIndex] || HOME_PROJECTS[0];
       if (active) openProjectHub(active.id);
     });
   }
@@ -1412,15 +1413,15 @@ function initEvents() {
       }
 
       // Carousel navigation when Home tab is active
-      if (currentTabIndex === 0) {
+      if (currentTabIndex === 0 && HOME_PROJECTS.length > 0) {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
-          selectProject((selectedProjectIndex + 1) % PROJECTS_DATA.length);
+          selectProject((selectedProjectIndex + 1) % HOME_PROJECTS.length);
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          selectProject((selectedProjectIndex - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length);
+          selectProject((selectedProjectIndex - 1 + HOME_PROJECTS.length) % HOME_PROJECTS.length);
         } else if (e.key === 'Enter' && document.activeElement === document.body) {
-          const active = PROJECTS_DATA[selectedProjectIndex];
+          const active = HOME_PROJECTS[selectedProjectIndex];
           if (active) openProjectHub(active.id);
         }
       }
