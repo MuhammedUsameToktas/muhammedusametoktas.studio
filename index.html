@@ -39,7 +39,7 @@
         <div class="mut_intro_brand">
           <div class="mut_emblem_frame">
             <img
-              src="./portfolio/brand/mut-icon-orange.png"
+              src="./portfolio/brand/mut-studio-emblem.png"
               alt="MUT Studio"
               class="mut_intro_logo_img"
             />
@@ -63,11 +63,6 @@
     <div class="console_ui" id="console_ui">
       <!-- Full-Viewport Atmospheric Background Layer -->
       <div class="background" aria-hidden="true">
-        <div class="bg_home_content tab_content" id="bg_home">
-          <div id="game_bg" class="game_bg"></div>
-          <div class="hero_scrim"></div>
-        </div>
-
         <div class="bg_about_content tab_content" id="bg_about">
           <div class="about_bg_photo" id="about_bg_photo" style="background-image: url('./portfolio/projects/3d-scifi-env.jpg')"></div>
           <div class="about_bg_scrim"></div>
@@ -85,9 +80,9 @@
 
       <!-- Foreground Layer -->
       <div class="foreground">
-        <!-- Sticky 3-Column PS5 Top Navigation Bar -->
+        <!-- Sticky 3-Column Console Top Navigation Bar -->
         <header class="top_bar" id="top_bar">
-          <!-- Left: MUT Quick Menu Trigger -->
+          <!-- Left: Big Clear MUT Studio Logo Trigger (Opens Menu & Settings) -->
           <div class="top_bar_left">
             <button
               type="button"
@@ -97,27 +92,26 @@
               title="Open MUT Menu & Settings"
             >
               <img
-                src="./portfolio/brand/mut-icon-orange.png"
+                src="./portfolio/brand/mut-studio-emblem.png"
                 alt="MUT Studio logo"
                 class="profile_brand_icon"
               />
-              <span class="profile_monogram">MUT</span>
               <span class="profile_menu_lines" aria-hidden="true">
+                <span></span>
                 <span></span>
                 <span></span>
               </span>
             </button>
           </div>
 
-          <!-- Center: L1 / Tabs / R1 -->
+          <!-- Center: L1 / 3 Primary Tabs / R1 -->
           <nav class="l1r1_tabs_list" aria-label="Primary sections">
             <button type="button" class="bumper_icon l1_icon" aria-label="Previous tab (L1)" title="Previous tab (L1)">
               L1
             </button>
 
             <div class="tabs_track" id="tabs_track">
-              <button type="button" class="tab active" id="tab_home_btn" data-bg="bg_home" data-fg="fg_home">Home</button>
-              <button type="button" class="tab" id="tab_about_btn" data-bg="bg_about" data-fg="fg_about">Who I Am</button>
+              <button type="button" class="tab active" id="tab_about_btn" data-bg="bg_about" data-fg="fg_about">Who I Am</button>
               <button type="button" class="tab" id="tab_store_btn" data-bg="bg_store" data-fg="fg_store">Projects</button>
               <button type="button" class="tab" id="tab_friends_btn" data-bg="bg_friends" data-fg="fg_friends">Community</button>
               <span class="tab_indicator" id="tab_indicator" aria-hidden="true"></span>
@@ -153,82 +147,13 @@
           </div>
         </header>
 
-        <!-- =================================================================
-             TAB 1: HOME (PLAYER ACCOUNT STRIP + PROJECT CAROUSEL + OVERVIEW)
-             ================================================================= -->
-        <main class="fg_home_content tab_content" id="fg_home">
-          <!-- Clean PlayStation-Style Player Account Strip -->
-          <section class="ps_account_strip" id="ps_player_account_card" aria-label="Creator account">
-            <div class="ps_account_identity">
-              <div class="ps_account_avatar has_photo">
-                <img src="./portfolio/profile-portrait.png" alt="Muhammed Usame Toktaş" />
-              </div>
-              <div class="ps_account_text">
-                <div class="ps_account_name_row">
-                  <span class="ps_account_name">Muhammed Usame Toktaş</span>
-                  <span class="ps_account_divider" aria-hidden="true">·</span>
-                  <span class="ps_account_role">Game Designer &amp; Indie Game Developer</span>
-                </div>
-                <div class="ps_account_philosophy">“Game Designer for Fun.”</div>
-              </div>
-            </div>
-            <div class="ps_account_actions">
-              <a
-                href="https://linktr.ee/muhammedusametoktas"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ps_account_btn ps_account_linktree"
-                title="Reach all my accounts and links on Linktree"
-              >
-                Linktree ↗
-              </a>
-              <button type="button" class="ps_account_btn" id="account_view_bio_btn">
-                Who I Am
-              </button>
-            </div>
-          </section>
-
-          <!-- Horizontal PS5 Project Tiles Carousel -->
-          <section class="games_list" aria-label="Projects carousel">
-            <div class="games_slider" id="games_slider">
-              <!-- Populated by main.js -->
-            </div>
-          </section>
-
-          <!-- Lower Hero Title & Primary CTA (Clean Open Stage) -->
-          <section class="home_lower_stage">
-            <div class="home_hero_col">
-              <p class="hero_category_line" id="game_play_time"></p>
-              <h1 class="hero_project_title" id="game_name"></h1>
-              <p class="hero_project_summary" id="game_summary"></p>
-
-              <div class="hero_cta_row">
-                <button type="button" class="ps5_primary_pill" id="game_start_button">
-                  Explore Project
-                </button>
-                <button type="button" class="ps5_secondary_pill" id="actionDetailsBtn">
-                  Gallery &amp; Details
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Quiet Bottom Navigation Hints -->
-          <footer class="home_hint_bar" aria-label="Keyboard shortcuts">
-            <span><kbd>←</kbd> <kbd>→</kbd> Browse</span>
-            <span><kbd>Enter</kbd> Open project</span>
-            <span><kbd>L1</kbd> <kbd>R1</kbd> Switch tabs</span>
-            <span><kbd>M</kbd> Menu</span>
-          </footer>
-        </main>
-
-        <!-- Subtle Pinned PS5 Chapter Rail (Visible on Who I Am) -->
-        <nav class="cine_chapter_rail" id="cine_chapter_rail" aria-label="Story chapters" aria-hidden="true">
+        <!-- Subtle Pinned Chapter Rail (Visible on Who I Am) -->
+        <nav class="cine_chapter_rail" id="cine_chapter_rail" aria-label="Story chapters" aria-hidden="false">
           <button type="button" class="cine_dot active" data-act="act_identity" title="01 Identity">
             <span class="dot_label">Identity</span>
             <span class="dot_pip"></span>
           </button>
-          <button type="button" class="cine_dot" data-act="act_dimensions" title="02 3D · 2.5D · 2D Craft">
+          <button type="button" class="cine_dot" data-act="act_dimensions" title="02 3D · Concept · 2D Craft">
             <span class="dot_label">3D · 2.5D · 2D</span>
             <span class="dot_pip"></span>
           </button>
@@ -247,9 +172,9 @@
         </nav>
 
         <!-- =================================================================
-             TAB 2: WHO I AM — ACTIVE CINEMATIC 3D / 2.5D / 2D PARALLAX STAGE
+             TAB 1 (MAIN LANDING): WHO I AM — ACTIVE CINEMATIC 3D / 2.5D / 2D STAGE
              ================================================================= -->
-        <div class="fg_about_content tab_content" id="fg_about">
+        <main class="fg_about_content tab_content" id="fg_about">
           <!-- Main 3D Perspective Camera World -->
           <div class="about_camera_rig" id="about_camera_rig">
 
@@ -257,12 +182,20 @@
             <section class="cine_act act_identity" id="act_identity" data-act-index="0">
               <div class="act_identity_grid">
                 <div class="identity_copy_plane">
-                  <div class="identity_brand_pill">
-                    <img src="./portfolio/brand/mut-icon-orange.png" alt="MUT Studio logo" class="identity_brand_icon" />
-                    <span class="section_eyebrow">01 · Who I Am · MUT Studio</span>
+                  <div class="identity_hero_lockup">
+                    <div class="identity_studio_badge">
+                      <img
+                        src="./portfolio/brand/mut-studio-emblem.png"
+                        alt="MUT Studio Logo"
+                        class="identity_studio_logo"
+                      />
+                    </div>
+                    <div class="identity_title_group">
+                      <span class="section_eyebrow">01 · Who I Am · MUT Studio</span>
+                      <h1 class="about_hero_title">Muhammed Usame Toktaş</h1>
+                      <p class="about_hero_role">Game Designer &amp; Indie Game Developer</p>
+                    </div>
                   </div>
-                  <h1 class="about_hero_title">Muhammed Usame Toktaş</h1>
-                  <p class="about_hero_role">Game Designer &amp; Indie Game Developer</p>
                   <blockquote class="about_quote">“Game Designer for Fun.”</blockquote>
                   <p class="about_lead_copy">
                     I am a Game Designer and Indie Game Developer with a passion for creating interactive experiences,
@@ -805,8 +738,8 @@
                   >
                     Open Portfolio (PDF)
                   </a>
-                  <button type="button" class="ps5_secondary_pill" id="cta_home_jump_btn">
-                    Back to Home
+                  <button type="button" class="ps5_secondary_pill" id="cta_top_jump_btn">
+                    Back to Top
                   </button>
                   <button type="button" class="ps5_secondary_pill" id="cta_projects_jump_btn">
                     Project Library
@@ -818,7 +751,7 @@
               </div>
             </section>
           </div>
-        </div>
+        </main>
 
         <!-- =================================================================
              TAB 3: PROJECTS LIBRARY
@@ -949,7 +882,7 @@
             </div>
             <div class="panel_user_meta">
               <div class="panel_studio_row">
-                <img src="./portfolio/brand/mut-icon-orange.png" alt="MUT Studio logo" class="panel_studio_mark" />
+                <img src="./portfolio/brand/mut-studio-emblem.png" alt="MUT Studio logo" class="panel_studio_mark" />
                 <span class="panel_studio_tag">MUT Studio</span>
               </div>
               <h2 class="panel_username">Muhammed Usame Toktaş</h2>
@@ -970,22 +903,13 @@
           <section class="panel_section">
             <h3 class="panel_section_title">Navigation</h3>
             <div class="shortcuts_grid">
-              <button type="button" class="shortcut_tile" data-nav="tab_home_btn">
-                <svg class="s_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 10.5L12 3l9 7.5" />
-                  <path d="M5 9.5V20h14V9.5" />
-                </svg>
-                <span class="s_label">Home</span>
-                <span class="s_sub">Main showcase</span>
-              </button>
-
-              <button type="button" class="shortcut_tile" data-nav="tab_about_btn">
+              <button type="button" class="shortcut_tile shortcut_tile_wide" data-nav="tab_about_btn">
                 <svg class="s_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="8" r="4" />
                   <path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5" />
                 </svg>
                 <span class="s_label">Who I Am</span>
-                <span class="s_sub">Bio &amp; philosophy</span>
+                <span class="s_sub">Main landing · Bio, craft &amp; CV</span>
               </button>
 
               <button type="button" class="shortcut_tile" data-nav="tab_store_btn">
@@ -996,7 +920,7 @@
                   <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
                 </svg>
                 <span class="s_label">Projects</span>
-                <span class="s_sub">Project library</span>
+                <span class="s_sub">Portfolio library</span>
               </button>
 
               <button type="button" class="shortcut_tile" data-nav="tab_friends_btn">

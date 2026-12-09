@@ -26,15 +26,6 @@ const l1Btn = document.querySelector('.l1_icon');
 const r1Btn = document.querySelector('.r1_icon');
 const profileBtn = document.getElementById('profileBtn');
 
-// Home Carousel & Lower Overview Elements
-const gamesSlider = document.getElementById('games_slider');
-const gameBg = document.getElementById('game_bg');
-const gamePlayTime = document.getElementById('game_play_time');
-const gameName = document.getElementById('game_name');
-const gameSummary = document.getElementById('game_summary');
-const gameStartBtn = document.getElementById('game_start_button');
-const actionDetailsBtn = document.getElementById('actionDetailsBtn');
-
 // Projects Library Elements
 const libraryFilters = document.getElementById('library_filters');
 const storeCardsGrid = document.getElementById('store_cards_grid');
@@ -59,11 +50,10 @@ const panelMusicVolumeSlider = document.getElementById('panel_music_volume_slide
 const panelReplayIntroBtn = document.getElementById('panel_replay_intro_btn');
 
 // Cross-Section Navigation Buttons
-const accountViewBioBtn = document.getElementById('account_view_bio_btn');
 const aboutJumpConnectBtn = document.getElementById('about_jump_connect_btn');
 const aboutOpenConceptBtn = document.getElementById('about_open_concept_btn');
 const aboutOpenCommunityBtn = document.getElementById('about_open_community_btn');
-const ctaHomeJumpBtn = document.getElementById('cta_home_jump_btn');
+const ctaTopJumpBtn = document.getElementById('cta_top_jump_btn');
 const ctaProjectsJumpBtn = document.getElementById('cta_projects_jump_btn');
 
 // Who I Am Active Cinematic Camera Elements
@@ -96,8 +86,6 @@ let lightboxItems = [];
 let lightboxIndex = 0;
 
 // Application State
-const HOME_PROJECTS = PROJECTS_DATA.filter((p) => p.showOnHome !== false);
-let selectedProjectIndex = 0;
 let currentTabIndex = 0;
 let activeLibraryCategory = 'All';
 let activeEventYear = 'All';
@@ -114,14 +102,14 @@ function initIntro(isReplay = false) {
   clearTimeout(introTimerB);
   clearTimeout(introTimerC);
 
-  // Immediately prepare the Home interface underneath the intro overlay
+  // Immediately prepare the main Who I Am landing view underneath the intro overlay
   if (consoleUi) {
     consoleUi.style.display = 'block';
     consoleUi.classList.remove('entering');
   }
-  const homeTab = document.getElementById('tab_home_btn');
+  const aboutTab = document.getElementById('tab_about_btn');
   currentTabIndex = 0;
-  switchTabs('bg_home', 'fg_home', homeTab, false);
+  switchTabs('bg_about', 'fg_about', aboutTab, false);
 
   if (!consoleIntro) return;
 
@@ -294,94 +282,7 @@ function initTabs() {
 }
 
 // =========================================================================
-// 4. HOME CAROUSEL & ACTIVE PROJECT STAGE
-// =========================================================================
-function initCarousel() {
-  if (!gamesSlider) return;
-  gamesSlider.innerHTML = '';
-
-  HOME_PROJECTS.forEach((project, index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = `game_card ${index === selectedProjectIndex ? 'is-custom-selected' : ''}`;
-    card.setAttribute('aria-label', `${project.title} — ${project.subtitle}`);
-
-    card.innerHTML = `
-      <img src="${project.art}" alt="" class="tile_art_img" aria-hidden="true" />
-      <div class="card_title_overlay">
-        <span class="card_tag">${project.category}</span>
-        <span class="card_name">${project.title}</span>
-      </div>
-    `;
-
-    card.addEventListener('click', () => {
-      if (selectedProjectIndex === index) {
-        openProjectHub(project.id);
-      } else {
-        selectProject(index);
-      }
-    });
-
-    gamesSlider.appendChild(card);
-  });
-
-  updateHomeStage(false);
-}
-
-function selectProject(index) {
-  selectedProjectIndex = index;
-  audioManager.playNavTick();
-
-  const cards = gamesSlider.querySelectorAll('.game_card');
-  let activeCard = null;
-  cards.forEach((card, idx) => {
-    const isSelected = idx === index;
-    card.classList.toggle('is-custom-selected', isSelected);
-    if (isSelected) activeCard = card;
-  });
-
-  // Scroll ONLY the carousel track internally — NEVER scroll the page itself
-  const gamesList = gamesSlider.parentElement;
-  if (activeCard && gamesList) {
-    requestAnimationFrame(() => {
-      const maxLeft = Math.max(0, gamesList.scrollWidth - gamesList.clientWidth);
-      const desiredLeft = activeCard.offsetLeft - gamesList.clientWidth / 2 + activeCard.offsetWidth / 2;
-      const clampedLeft = Math.max(0, Math.min(maxLeft, desiredLeft));
-      gamesList.scrollTo({ left: clampedLeft, behavior: 'smooth' });
-    });
-  }
-
-  updateHomeStage(true);
-}
-
-function updateHomeStage(animate = true) {
-  const project = HOME_PROJECTS[selectedProjectIndex] || HOME_PROJECTS[0];
-  if (!project) return;
-
-  if (gameBg) {
-    gameBg.style.backgroundImage = `url('${project.art}')`;
-    gameBg.classList.remove('game_bg_anim');
-    void gameBg.offsetWidth;
-    gameBg.classList.add('game_bg_anim');
-  }
-
-  if (gamePlayTime) gamePlayTime.textContent = project.subtitle;
-  if (gameName) gameName.textContent = project.title;
-  if (gameSummary) gameSummary.textContent = project.shortDesc;
-
-  if (animate && gameName) {
-    const targets = [gamePlayTime, gameName, gameSummary];
-    targets.forEach((el) => {
-      if (!el) return;
-      el.classList.remove('hero_animate');
-      void el.offsetWidth;
-      el.classList.add('hero_animate');
-    });
-  }
-}
-
-// =========================================================================
-// 5. PROJECTS LIBRARY & CATEGORY FILTERS
+// 4. PROJECTS LIBRARY & CATEGORY FILTERS
 // =========================================================================
 function initLibrary() {
   if (libraryFilters) {
@@ -1263,7 +1164,7 @@ function initCinematicAboutCamera() {
   window.addEventListener(
     'resize',
     () => {
-      if (currentTabIndex === 1) measureCameraLayout();
+      if (currentTabIndex === 0) measureCameraLayout();
     },
     { passive: true }
   );
@@ -1320,24 +1221,6 @@ function initEvents() {
   window.addEventListener('touchstart', unlockOnce, { passive: true });
   window.addEventListener('keydown', unlockOnce, { passive: true });
 
-  if (gameStartBtn) {
-    gameStartBtn.addEventListener('click', () => {
-      const active = HOME_PROJECTS[selectedProjectIndex] || HOME_PROJECTS[0];
-      if (active) openProjectHub(active.id);
-    });
-  }
-
-  if (actionDetailsBtn) {
-    actionDetailsBtn.addEventListener('click', () => {
-      const active = HOME_PROJECTS[selectedProjectIndex] || HOME_PROJECTS[0];
-      if (active) openProjectHub(active.id);
-    });
-  }
-
-  if (accountViewBioBtn) {
-    accountViewBioBtn.addEventListener('click', () => navigateToTabById('tab_about_btn'));
-  }
-
   if (aboutJumpConnectBtn) {
     aboutJumpConnectBtn.addEventListener('click', () => {
       const connectAct = document.getElementById('act_connect');
@@ -1357,8 +1240,13 @@ function initEvents() {
     aboutOpenCommunityBtn.addEventListener('click', () => navigateToTabById('tab_friends_btn'));
   }
 
-  if (ctaHomeJumpBtn) {
-    ctaHomeJumpBtn.addEventListener('click', () => navigateToTabById('tab_home_btn'));
+  if (ctaTopJumpBtn) {
+    ctaTopJumpBtn.addEventListener('click', () => {
+      if (fgAboutContent) {
+        audioManager.playSelect();
+        fgAboutContent.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
   }
 
   if (ctaProjectsJumpBtn) {
@@ -1411,37 +1299,22 @@ function initEvents() {
         toggleMutControlPanel();
         return;
       }
-
-      // Carousel navigation when Home tab is active
-      if (currentTabIndex === 0 && HOME_PROJECTS.length > 0) {
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          selectProject((selectedProjectIndex + 1) % HOME_PROJECTS.length);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          selectProject((selectedProjectIndex - 1 + HOME_PROJECTS.length) % HOME_PROJECTS.length);
-        } else if (e.key === 'Enter' && document.activeElement === document.body) {
-          const active = HOME_PROJECTS[selectedProjectIndex];
-          if (active) openProjectHub(active.id);
-        }
-      }
     }
   });
 }
 
 // =========================================================================
-// 10. BOOTSTRAP
+// 9. BOOTSTRAP
 // =========================================================================
 function bootstrap() {
-  initIntro();
   startClock();
   initTabs();
-  initCarousel();
   initLibrary();
   initEventsArchive();
   initControlPanel();
   initCinematicAboutCamera();
   initEvents();
+  initIntro();
 }
 
 if (document.readyState === 'loading') {

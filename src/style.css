@@ -31,7 +31,7 @@
   --ps-blue-soft: #ff8533;
 
   --gutter: clamp(1.5rem, 4.8vw, 4.5rem);
-  --topbar-height: 76px;
+  --topbar-height: 84px;
   --radius-sm: 12px;
   --radius-md: 16px;
   --radius-lg: 22px;
@@ -805,58 +805,53 @@ body.is_booting .boot_sweep_line {
 }
 
 .profile_trigger {
-  height: 44px;
-  padding: 0 14px 0 6px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  height: 58px;
+  padding: 4px 14px 4px 5px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-ps5);
-}
-
-.profile_brand_icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  flex-shrink: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 2px 10px rgba(255, 98, 0, 0.35);
+  gap: 10px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-ps5), box-shadow 0.2s ease;
 }
 
 .profile_trigger:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 98, 0, 0.16);
+  border-color: var(--mut-orange);
+  box-shadow: 0 8px 24px rgba(255, 98, 0, 0.25);
+  transform: translateY(-1px);
 }
 
-.profile_monogram {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--text-primary);
+.profile_brand_icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 14px rgba(255, 98, 0, 0.35);
 }
 
 .profile_menu_lines {
   display: flex;
   flex-direction: column;
-  gap: 3.5px;
+  gap: 4px;
 }
 
 .profile_menu_lines span {
   display: block;
-  width: 12px;
-  height: 1.5px;
-  background: rgba(255, 255, 255, 0.72);
-  border-radius: 1px;
+  width: 14px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 2px;
 }
 
 .profile_menu_lines span:last-child {
-  width: 8px;
+  width: 9px;
 }
 
 /* Center Tabs with Accurate Dynamic Indicator */
@@ -1566,25 +1561,42 @@ body.is_booting .boot_sweep_line {
   gap: 1rem;
 }
 
-.identity_brand_pill {
-  display: inline-flex;
+.identity_hero_lockup {
+  display: flex;
   align-items: center;
-  gap: 0.65rem;
-  width: fit-content;
+  gap: 1.35rem;
+  margin-bottom: 0.25rem;
 }
 
-.identity_brand_pill .section_eyebrow {
-  margin-bottom: 0;
+.identity_studio_badge {
+  width: 100px;
+  height: 100px;
+  border-radius: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2.5px solid rgba(255, 133, 51, 0.65);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(255, 98, 0, 0.32);
+  background: #ff6200;
 }
 
-.identity_brand_icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+.identity_studio_logo {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
-  border: 1.5px solid rgba(255, 133, 51, 0.5);
-  box-shadow: 0 4px 14px rgba(255, 98, 0, 0.3);
+}
+
+.identity_title_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.identity_title_group .section_eyebrow {
+  margin-bottom: 0.1rem;
 }
 
 .about_hero_title {
@@ -3098,6 +3110,10 @@ body.is_booting .boot_sweep_line {
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-ps5);
 }
 
+.shortcut_tile_wide {
+  grid-column: 1 / -1;
+}
+
 .shortcut_tile:hover {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.42);
@@ -3833,13 +3849,13 @@ body.is_booting .boot_sweep_line {
 
 @media (max-width: 820px) {
   :root {
-    --topbar-height: 68px;
+    --topbar-height: 72px;
   }
 
   .top_bar {
     grid-template-columns: auto 1fr auto;
     gap: 0.55rem;
-    padding: 0 1rem;
+    padding: 0 0.85rem;
   }
 
   .bumper_icon,
@@ -3848,11 +3864,35 @@ body.is_booting .boot_sweep_line {
     display: none;
   }
 
-  .window_mute_btn {
+  .profile_trigger {
+    height: 48px;
+    padding: 3px 10px 3px 4px;
+    border-radius: 13px;
+    gap: 7px;
+  }
+
+  .profile_brand_icon {
     width: 40px;
     height: 40px;
+    border-radius: 10px;
+  }
+
+  .window_mute_btn {
+    width: 42px;
+    height: 42px;
     padding: 0;
     justify-content: center;
+  }
+
+  .identity_hero_lockup {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .identity_studio_badge {
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
   }
 
   .l1r1_tabs_list {
@@ -3868,13 +3908,13 @@ body.is_booting .boot_sweep_line {
   }
 
   .tabs_track {
-    gap: 0.15rem;
+    gap: 0.2rem;
     margin: 0 auto;
   }
 
   .tab {
-    padding: 0 0.55rem;
-    font-size: 0.9rem;
+    padding: 0 0.65rem;
+    font-size: 0.94rem;
   }
 
   .ps_account_strip {
@@ -4002,30 +4042,42 @@ body.is_booting .boot_sweep_line {
 
 @media (max-width: 520px) {
   .top_bar {
-    gap: 0.3rem;
-    padding: 0 0.6rem;
+    gap: 0.35rem;
+    padding: 0 0.65rem;
   }
 
-  .profile_monogram,
   .profile_menu_lines {
     display: none;
   }
 
   .profile_trigger {
-    width: 40px;
-    height: 40px;
+    width: 46px;
+    height: 46px;
     padding: 0;
     justify-content: center;
+    border-radius: 12px;
   }
 
   .profile_brand_icon {
-    width: 34px;
-    height: 34px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
   }
 
   .tab {
-    padding: 0 0.42rem;
-    font-size: 0.84rem;
+    padding: 0 0.52rem;
+    font-size: 0.9rem;
+  }
+
+  .identity_hero_lockup {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .identity_studio_badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
   }
 
   .hero_cta_row {
