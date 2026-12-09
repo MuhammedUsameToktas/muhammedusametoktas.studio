@@ -129,8 +129,27 @@
             </button>
           </nav>
 
-          <!-- Right: Real-Time Clock -->
+          <!-- Right: Window Audio Mute Toggle + Real-Time Clock -->
           <div class="top_bar_right">
+            <button
+              type="button"
+              class="window_mute_btn"
+              id="window_mute_btn"
+              aria-label="Mute sound and background music"
+              title="Mute / Unmute audio"
+            >
+              <svg class="icon_sound_on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <svg class="icon_sound_off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+              <span class="mute_btn_label" id="window_mute_label">Sound On</span>
+            </button>
             <span id="time" class="console_clock">12:00</span>
           </div>
         </header>
@@ -154,9 +173,20 @@
                 <div class="ps_account_philosophy">“Game Designer for Fun.”</div>
               </div>
             </div>
-            <button type="button" class="ps_account_btn" id="account_view_bio_btn">
-              Who I Am
-            </button>
+            <div class="ps_account_actions">
+              <a
+                href="https://linktr.ee/muhammedusametoktas"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ps_account_btn ps_account_linktree"
+                title="Reach all my accounts and links on Linktree"
+              >
+                Linktree ↗
+              </a>
+              <button type="button" class="ps_account_btn" id="account_view_bio_btn">
+                Who I Am
+              </button>
+            </div>
           </section>
 
           <!-- Horizontal PS5 Project Tiles Carousel -->
@@ -166,7 +196,7 @@
             </div>
           </section>
 
-          <!-- Lower Hero Title, Primary CTA & Clean Project Info Cards -->
+          <!-- Lower Hero Title & Primary CTA (Clean Open Stage) -->
           <section class="home_lower_stage">
             <div class="home_hero_col">
               <p class="hero_category_line" id="game_play_time"></p>
@@ -178,29 +208,9 @@
                   Explore Project
                 </button>
                 <button type="button" class="ps5_secondary_pill" id="actionDetailsBtn">
-                  Details
+                  Gallery &amp; Details
                 </button>
               </div>
-            </div>
-
-            <!-- 3 Clean Frosted PS5 Overview Cards (No Fake Trophies or Points) -->
-            <div class="home_info_cards">
-              <article class="info_card">
-                <span class="info_card_label">Role &amp; Focus</span>
-                <h2 class="info_card_value" id="card_role_value"></h2>
-              </article>
-
-              <article class="info_card">
-                <span class="info_card_label">Format</span>
-                <h2 class="info_card_value" id="card_format_value"></h2>
-                <p class="info_card_sub" id="card_category_sub"></p>
-              </article>
-
-              <article class="info_card">
-                <span class="info_card_label">Status</span>
-                <h2 class="info_card_value" id="card_status_value"></h2>
-                <p class="info_card_sub" id="card_status_note"></p>
-              </article>
             </div>
           </section>
 
@@ -292,6 +302,14 @@
                       id="about_open_portfolio_pdf_btn"
                     >
                       Open Portfolio (PDF)
+                    </a>
+                    <a
+                      href="https://linktr.ee/muhammedusametoktas"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ps5_secondary_pill"
+                    >
+                      Linktree ↗
                     </a>
                     <button type="button" class="ps5_secondary_pill" id="about_jump_connect_btn">
                       Contact Details
@@ -754,6 +772,9 @@
                 </p>
 
                 <div class="contact_links_row">
+                  <a href="https://linktr.ee/muhammedusametoktas" target="_blank" rel="noopener noreferrer" class="contact_chip contact_chip_accent">
+                    linktr.ee/muhammedusametoktas ↗
+                  </a>
                   <a href="mailto:muhammedusametoktas@gmail.com" class="contact_chip">
                     muhammedusametoktas@gmail.com
                   </a>
@@ -991,22 +1012,22 @@
 
           <!-- Console Settings -->
           <section class="panel_section">
-            <h3 class="panel_section_title">Settings</h3>
+            <h3 class="panel_section_title">Audio &amp; Settings</h3>
 
             <div class="panel_setting_row">
               <div class="setting_meta">
-                <span class="setting_lbl">Interface Sound</span>
-                <span class="setting_sub">Subtle audio feedback</span>
+                <span class="setting_lbl">All Audio</span>
+                <span class="setting_sub">Mute or enable all sound</span>
               </div>
-              <button type="button" class="toggle_btn active" id="panel_sound_toggle" aria-label="Toggle interface sound">
+              <button type="button" class="toggle_btn active" id="panel_sound_toggle" aria-label="Toggle all audio">
                 <span class="thumb"></span>
               </button>
             </div>
 
             <div class="panel_setting_row">
               <div class="setting_meta">
-                <span class="setting_lbl">Volume</span>
-                <span class="setting_sub">Master audio level</span>
+                <span class="setting_lbl">Master Volume</span>
+                <span class="setting_sub">Overall sound level</span>
               </div>
               <input
                 type="range"
@@ -1016,6 +1037,32 @@
                 max="100"
                 value="70"
                 aria-label="Master volume"
+              />
+            </div>
+
+            <div class="panel_setting_row">
+              <div class="setting_meta">
+                <span class="setting_lbl">Background Music</span>
+                <span class="setting_sub">Looping ambient soundtrack</span>
+              </div>
+              <button type="button" class="toggle_btn active" id="panel_music_toggle" aria-label="Toggle background music">
+                <span class="thumb"></span>
+              </button>
+            </div>
+
+            <div class="panel_setting_row">
+              <div class="setting_meta">
+                <span class="setting_lbl">Music Volume</span>
+                <span class="setting_sub">Ambient soundtrack level</span>
+              </div>
+              <input
+                type="range"
+                id="panel_music_volume_slider"
+                class="ps5_slider"
+                min="0"
+                max="100"
+                value="35"
+                aria-label="Background music volume"
               />
             </div>
 
@@ -1032,8 +1079,16 @@
 
           <!-- Portfolio Info & Verified Contact -->
           <section class="panel_section">
-            <h3 class="panel_section_title">Contact &amp; Documents</h3>
+            <h3 class="panel_section_title">Links &amp; Documents</h3>
             <div class="panel_info_box">
+              <a
+                href="https://linktr.ee/muhammedusametoktas"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="panel_contact_link panel_linktree_highlight"
+              >
+                Linktree — All Accounts &amp; Sites ↗
+              </a>
               <a href="mailto:muhammedusametoktas@gmail.com" class="panel_contact_link">muhammedusametoktas@gmail.com</a>
               <a href="https://www.muhammedusametoktas.com" target="_blank" rel="noopener noreferrer" class="panel_contact_link">www.muhammedusametoktas.com</a>
               <div class="panel_pdf_row">
@@ -1072,6 +1127,34 @@
         </button>
         <div class="modal_scrollable" id="modal_scrollable">
           <!-- Populated by main.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         5. FULL-SIZE IMAGE LIGHTBOX VIEWER
+         ========================================================================= -->
+    <div class="image_lightbox" id="image_lightbox" aria-hidden="true" role="dialog" aria-label="Full-size image viewer">
+      <div class="lightbox_backdrop" id="lightbox_backdrop"></div>
+
+      <div class="lightbox_shell">
+        <div class="lightbox_topbar">
+          <span class="lightbox_counter" id="lightbox_counter">1 / 1</span>
+          <span class="lightbox_caption" id="lightbox_caption"></span>
+          <button type="button" class="modal_close_btn lightbox_close_btn" id="lightbox_close_btn" aria-label="Close full-size image">
+            <span>Close</span>
+            <kbd>Esc</kbd>
+          </button>
+        </div>
+
+        <div class="lightbox_stage">
+          <button type="button" class="lightbox_arrow_btn prev" id="lightbox_prev_btn" aria-label="Previous image">
+            ‹
+          </button>
+          <img src="" alt="" class="lightbox_img" id="lightbox_img" />
+          <button type="button" class="lightbox_arrow_btn next" id="lightbox_next_btn" aria-label="Next image">
+            ›
+          </button>
         </div>
       </div>
     </div>

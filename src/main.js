@@ -20,6 +20,8 @@ const consoleUi = document.getElementById('console_ui');
 const tabIndicator = document.getElementById('tab_indicator');
 const tabs = Array.from(document.querySelectorAll('.tab'));
 const timeEl = document.getElementById('time');
+const windowMuteBtn = document.getElementById('window_mute_btn');
+const windowMuteLabel = document.getElementById('window_mute_label');
 const l1Btn = document.querySelector('.l1_icon');
 const r1Btn = document.querySelector('.r1_icon');
 const profileBtn = document.getElementById('profileBtn');
@@ -32,12 +34,6 @@ const gameName = document.getElementById('game_name');
 const gameSummary = document.getElementById('game_summary');
 const gameStartBtn = document.getElementById('game_start_button');
 const actionDetailsBtn = document.getElementById('actionDetailsBtn');
-
-const cardRoleValue = document.getElementById('card_role_value');
-const cardFormatValue = document.getElementById('card_format_value');
-const cardCategorySub = document.getElementById('card_category_sub');
-const cardStatusValue = document.getElementById('card_status_value');
-const cardStatusNote = document.getElementById('card_status_note');
 
 // Projects Library Elements
 const libraryFilters = document.getElementById('library_filters');
@@ -58,6 +54,8 @@ const panelCloseBtn = document.getElementById('panel_close_btn');
 const shortcutTiles = document.querySelectorAll('.shortcut_tile');
 const panelSoundToggle = document.getElementById('panel_sound_toggle');
 const panelVolumeSlider = document.getElementById('panel_volume_slider');
+const panelMusicToggle = document.getElementById('panel_music_toggle');
+const panelMusicVolumeSlider = document.getElementById('panel_music_volume_slider');
 const panelReplayIntroBtn = document.getElementById('panel_replay_intro_btn');
 
 // Cross-Section Navigation Buttons
@@ -82,6 +80,20 @@ const consoleProjectModal = document.getElementById('console_project_modal');
 const modalBackdrop = document.getElementById('modal_backdrop');
 const modalCloseBtn = document.getElementById('modal_close_btn');
 const modalScrollable = document.getElementById('modal_scrollable');
+
+// Full-Size Image Lightbox Elements
+const imageLightbox = document.getElementById('image_lightbox');
+const lightboxBackdrop = document.getElementById('lightbox_backdrop');
+const lightboxCloseBtn = document.getElementById('lightbox_close_btn');
+const lightboxImg = document.getElementById('lightbox_img');
+const lightboxCaption = document.getElementById('lightbox_caption');
+const lightboxCounter = document.getElementById('lightbox_counter');
+const lightboxPrevBtn = document.getElementById('lightbox_prev_btn');
+const lightboxNextBtn = document.getElementById('lightbox_next_btn');
+
+// Lightbox State
+let lightboxItems = [];
+let lightboxIndex = 0;
 
 // Application State
 let selectedProjectIndex = 0;
@@ -115,11 +127,13 @@ function initIntro(isReplay = false) {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
     consoleIntro.style.display = 'none';
+    audioManager.startBackgroundMusic();
     return;
   }
 
-  // Restart all CSS intro animations cleanly when replayed
+  // Pause background music cleanly while intro plays
   if (isReplay) {
+    audioManager.pauseBackgroundMusicForIntro();
     const logoNode = consoleIntro.querySelector('.initial_logo');
     if (logoNode) {
       const clone = logoNode.cloneNode(true);
@@ -170,6 +184,8 @@ function initIntro(isReplay = false) {
     introTimerB = setTimeout(() => {
       consoleIntro.style.display = 'none';
       consoleIntro.classList.remove('leaving');
+      // Start looping background ambiance music right after intro finishes
+      audioManager.startBackgroundMusic();
     }, 720);
 
     introTimerC = setTimeout(() => {
@@ -352,16 +368,6 @@ function updateHomeStage(animate = true) {
   if (gameName) gameName.textContent = project.title;
   if (gameSummary) gameSummary.textContent = project.shortDesc;
 
-  if (cardRoleValue) cardRoleValue.textContent = project.roles;
-  if (cardFormatValue) cardFormatValue.textContent = project.format;
-  if (cardCategorySub) cardCategorySub.textContent = project.category;
-  if (cardStatusValue) cardStatusValue.textContent = project.status;
-  if (cardStatusNote) {
-    cardStatusNote.textContent = project.isPlaceholder
-      ? 'Ready for project entries'
-      : 'Featured concept';
-  }
-
   if (animate && gameName) {
     const targets = [gamePlayTime, gameName, gameSummary];
     targets.forEach((el) => {
@@ -454,12 +460,19 @@ function openProjectHub(projectId) {
     )
     .join('');
 
-  const galleryItems = Array.isArray(project.gallery) && project.gallery.length > 0 ? project.gallery : [];
+  const galleryItems =
+    Array.isArray(project.gallery) && project.gallery.length > 0
+      ? project.gallery
+      : [{ src: project.art, caption: project.title }];
+
   const galleryHTML =
     galleryItems.length > 1
       ? `
       <div class="modal_gallery_section">
-        <span class="modal_gallery_label">Gallery (${galleryItems.length} works)</span>
+        <div class="modal_gallery_head">
+          <span class="modal_gallery_label">Gallery (${galleryItems.length} works)</span>
+          <span class="modal_gallery_hint">Click any image to view full size</span>
+        </div>
         <div class="modal_gallery_strip">
           ${galleryItems
             .map(
@@ -467,11 +480,13 @@ function openProjectHub(projectId) {
               <button
                 type="button"
                 class="modal_thumb_btn ${idx === 0 ? 'active' : ''}"
+                data-gallery-index="${idx}"
                 data-gallery-src="${img.src}"
                 data-gallery-caption="${img.caption}"
-                title="${img.caption}"
+                title="Click to enlarge: ${img.caption}"
               >
-                <img src="${img.src}" alt="${img.caption}" />
+                <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+                <span class="thumb_zoom_tag" aria-hidden="true">↗</span>
               </button>
             `
             )
@@ -482,12 +497,16 @@ function openProjectHub(projectId) {
       : '';
 
   modalScrollable.innerHTML = `
-    <div class="modal_hero_banner" id="modal_hero_banner" style="background-image: url('${project.art}')"></div>
-    <div class="modal_body">
+    <div class="project_modal_stage" id="project_modal_stage" role="button" tabindex="0" aria-label="View full-size image">
+      <div class="event_modal_backdrop_blur" id="project_modal_blur" style="background-image: url('${galleryItems[0].src}')" aria-hidden="true"></div>
+      <img src="${galleryItems[0].src}" alt="${galleryItems[0].caption}" class="project_modal_hero_img" id="project_modal_hero_img" />
+      <span class="stage_zoom_pill">Click to enlarge ↗</span>
+    </div>
+    <div class="modal_body event_modal_body">
       <div>
         <span class="section_eyebrow">${project.category} · ${project.status}</span>
         <h2 class="modal_hero_title">${project.title}</h2>
-        <p class="modal_hero_sub" id="modal_hero_caption">${project.subtitle}</p>
+        <p class="modal_hero_sub" id="modal_hero_caption">${galleryItems[0].caption || project.subtitle}</p>
       </div>
 
       <p class="modal_desc">${project.fullDesc}</p>
@@ -515,23 +534,86 @@ function openProjectHub(projectId) {
     </div>
   `;
 
-  // Wire up interactive gallery thumbnail switching
-  const heroBanner = modalScrollable.querySelector('#modal_hero_banner');
+  let activeGalleryIdx = 0;
+  const heroStage = modalScrollable.querySelector('#project_modal_stage');
+  const heroImg = modalScrollable.querySelector('#project_modal_hero_img');
+  const heroBlur = modalScrollable.querySelector('#project_modal_blur');
   const heroCaption = modalScrollable.querySelector('#modal_hero_caption');
   const thumbBtns = modalScrollable.querySelectorAll('.modal_thumb_btn');
+
+  const setActivePreview = (idx) => {
+    activeGalleryIdx = idx;
+    const item = galleryItems[idx];
+    if (!item) return;
+    thumbBtns.forEach((b, bIdx) => b.classList.toggle('active', bIdx === idx));
+    if (heroImg) {
+      heroImg.src = item.src;
+      heroImg.alt = item.caption;
+    }
+    if (heroBlur) heroBlur.style.backgroundImage = `url('${item.src}')`;
+    if (heroCaption && item.caption) heroCaption.textContent = item.caption;
+  };
+
+  if (heroStage) {
+    heroStage.addEventListener('click', () => openLightbox(galleryItems, activeGalleryIdx));
+    heroStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(galleryItems, activeGalleryIdx);
+      }
+    });
+  }
+
   thumbBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      audioManager.playNavTick();
-      thumbBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (heroBanner) heroBanner.style.backgroundImage = `url('${btn.dataset.gallerySrc}')`;
-      if (heroCaption && btn.dataset.galleryCaption) heroCaption.textContent = btn.dataset.galleryCaption;
+      const idx = parseInt(btn.dataset.galleryIndex || '0', 10);
+      setActivePreview(idx);
+      openLightbox(galleryItems, idx);
     });
   });
 
   modalScrollable.scrollTop = 0;
   consoleProjectModal.classList.add('open');
   consoleProjectModal.setAttribute('aria-hidden', 'false');
+}
+
+// =========================================================================
+// 6A. FULL-SIZE IMAGE LIGHTBOX VIEWER
+// =========================================================================
+function renderLightboxSlide() {
+  const item = lightboxItems[lightboxIndex];
+  if (!item || !lightboxImg) return;
+  lightboxImg.src = item.src;
+  lightboxImg.alt = item.caption || 'Full-size artwork';
+  if (lightboxCaption) lightboxCaption.textContent = item.caption || '';
+  if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+  const hasMultiple = lightboxItems.length > 1;
+  if (lightboxPrevBtn) lightboxPrevBtn.style.display = hasMultiple ? 'inline-flex' : 'none';
+  if (lightboxNextBtn) lightboxNextBtn.style.display = hasMultiple ? 'inline-flex' : 'none';
+}
+
+function openLightbox(items, startIdx = 0) {
+  if (!imageLightbox || !Array.isArray(items) || items.length === 0) return;
+  lightboxItems = items;
+  lightboxIndex = Math.max(0, Math.min(items.length - 1, startIdx));
+  renderLightboxSlide();
+  audioManager.playSelect();
+  imageLightbox.classList.add('open');
+  imageLightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeLightbox() {
+  if (!imageLightbox || !imageLightbox.classList.contains('open')) return;
+  imageLightbox.classList.remove('open');
+  imageLightbox.setAttribute('aria-hidden', 'true');
+  audioManager.playBack();
+}
+
+function stepLightbox(delta) {
+  if (lightboxItems.length <= 1) return;
+  lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+  audioManager.playNavTick();
+  renderLightboxSlide();
 }
 
 function closeProjectHub() {
@@ -792,9 +874,10 @@ function openEventModal(eventId) {
     : '';
 
   modalScrollable.innerHTML = `
-    <div class="event_modal_stage">
+    <div class="event_modal_stage is_clickable_stage" id="event_modal_stage" role="button" tabindex="0" aria-label="View full-size event poster">
       <div class="event_modal_backdrop_blur" style="background-image: url('${ev.poster}')" aria-hidden="true"></div>
       <img src="${ev.poster}" alt="${ev.title} poster" class="event_modal_poster_full" />
+      <span class="stage_zoom_pill">Click poster to enlarge ↗</span>
     </div>
 
     <div class="modal_body event_modal_body">
@@ -842,6 +925,18 @@ function openEventModal(eventId) {
       }
     </div>
   `;
+
+  const eventStage = modalScrollable.querySelector('#event_modal_stage');
+  if (eventStage) {
+    const posterItems = [{ src: ev.poster, caption: `${ev.title} (${ev.year})` }];
+    eventStage.addEventListener('click', () => openLightbox(posterItems, 0));
+    eventStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(posterItems, 0);
+      }
+    });
+  }
 
   const prevBtn = modalScrollable.querySelector('#event_modal_prev_btn');
   const nextBtn = modalScrollable.querySelector('#event_modal_next_btn');
@@ -902,20 +997,65 @@ function initControlPanel() {
     });
   });
 
+  const syncAudioUi = () => {
+    if (panelSoundToggle) panelSoundToggle.classList.toggle('active', !audioManager.isMuted);
+    if (panelVolumeSlider) panelVolumeSlider.value = String(Math.round(audioManager.volume * 100));
+    if (panelMusicToggle) panelMusicToggle.classList.toggle('active', audioManager.musicEnabled && !audioManager.isMuted);
+    if (panelMusicVolumeSlider) panelMusicVolumeSlider.value = String(Math.round(audioManager.musicVolume * 100));
+
+    if (windowMuteBtn) {
+      windowMuteBtn.classList.toggle('is_muted', audioManager.isMuted);
+      windowMuteBtn.setAttribute('aria-pressed', String(audioManager.isMuted));
+      windowMuteBtn.setAttribute(
+        'aria-label',
+        audioManager.isMuted ? 'Unmute sound and background music' : 'Mute sound and background music'
+      );
+    }
+    if (windowMuteLabel) {
+      windowMuteLabel.textContent = audioManager.isMuted ? 'Muted' : 'Sound On';
+    }
+  };
+
+  syncAudioUi();
+  audioManager.subscribe(syncAudioUi);
+
+  if (windowMuteBtn) {
+    windowMuteBtn.addEventListener('click', () => {
+      audioManager.unlock();
+      audioManager.toggleMute();
+    });
+  }
+
   if (panelSoundToggle) {
-    panelSoundToggle.classList.toggle('active', !audioManager.isMuted);
     panelSoundToggle.addEventListener('click', () => {
       audioManager.unlock();
-      const muted = audioManager.toggleMute();
-      panelSoundToggle.classList.toggle('active', !muted);
+      audioManager.toggleMute();
     });
   }
 
   if (panelVolumeSlider) {
-    panelVolumeSlider.value = String(Math.round(audioManager.volume * 100));
     panelVolumeSlider.addEventListener('input', (e) => {
       audioManager.unlock();
       audioManager.setVolume(parseFloat(e.target.value) / 100);
+    });
+  }
+
+  if (panelMusicToggle) {
+    panelMusicToggle.addEventListener('click', () => {
+      audioManager.unlock();
+      if (audioManager.isMuted) {
+        audioManager.toggleMute();
+        if (!audioManager.musicEnabled) audioManager.toggleMusic();
+      } else {
+        audioManager.toggleMusic();
+      }
+    });
+  }
+
+  if (panelMusicVolumeSlider) {
+    panelMusicVolumeSlider.addEventListener('input', (e) => {
+      audioManager.unlock();
+      audioManager.setMusicVolume(parseFloat(e.target.value) / 100);
     });
   }
 
@@ -1227,7 +1367,25 @@ function initEvents() {
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectHub);
   if (modalBackdrop) modalBackdrop.addEventListener('click', closeProjectHub);
 
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+  if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', () => stepLightbox(-1));
+  if (lightboxNextBtn) lightboxNextBtn.addEventListener('click', () => stepLightbox(1));
+
   window.addEventListener('keydown', (e) => {
+    if (imageLightbox && imageLightbox.classList.contains('open')) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
+      }
+      return;
+    }
+
     if (e.key === 'Escape') {
       if (mutControlPanel && mutControlPanel.classList.contains('open')) {
         closeMutControlPanel();

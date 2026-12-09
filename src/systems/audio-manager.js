@@ -1,17 +1,172 @@
 /**
- * MUT CONSOLE OS - Sound Architecture
- * 100% Original procedural sound engine synthesized via Web Audio API.
- * Zero external audio files. Zero copyright risk.
+ * MUT Studio Console — Sound & Background Music Architecture
+ * - Procedural Web Audio API UI feedback & startup soundscape
+ * - Looping background ambiance music (`./portfolio/audio/bg-ambiance.mp3`)
+ *   that starts smoothly after the opening intro, with Settings volume/toggle
+ *   controls and a window-level Mute button synced across the UI.
  */
 
 class AudioManager {
   constructor() {
     this.ctx = null;
     this.masterGain = null;
+
+    // Persistent audio settings
     this.isMuted = localStorage.getItem('mut_sound_muted') === 'true';
-    this.volume = parseFloat(localStorage.getItem('mut_sound_vol')) || 0.7;
+    const savedVol = parseFloat(localStorage.getItem('mut_sound_vol'));
+    this.volume = Number.isFinite(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.7;
+
+    this.musicEnabled = localStorage.getItem('mut_music_enabled') !== 'false';
+    const savedMusicVol = parseFloat(localStorage.getItem('mut_music_vol'));
+    this.musicVolume = Number.isFinite(savedMusicVol) ? Math.max(0, Math.min(1, savedMusicVol)) : 0.35;
+
     this.isUnlocked = false;
     this.pendingStartup = false;
+
+    // Looping Background Music Element
+    this.bgAudio = null;
+    this.bgMusicRequested = false;
+    this.bgFadeInterval = null;
+    this.listeners = new Set();
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  _notify() {
+    const state = {
+      isMuted: this.isMuted,
+      volume: this.volume,
+      musicEnabled: this.musicEnabled,
+      musicVolume: this.musicVolume,
+      isMusicPlaying: Boolean(this.bgAudio && !this.bgAudio.paused && !this.isMuted && this.musicEnabled)
+    };
+    this.listeners.forEach((fn) => {
+      try {
+        fn(state);
+      } catch {
+        // Ignore subscriber error
+      }
+    });
+  }
+
+  _ensureBgAudio() {
+    if (!this.bgAudio) {
+      const audio = new Audio('./portfolio/audio/bg-ambiance.mp3');
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0;
+      audio.addEventListener('play', () => this._notify());
+      audio.addEventListener('pause', () => this._notify());
+      this.bgAudio = audio;
+    }
+    return this.bgAudio;
+  }
+
+  _targetBgVolume() {
+    if (this.isMuted || !this.musicEnabled) return 0;
+    return Math.max(0, Math.min(1, this.musicVolume * this.volume));
+  }
+
+  _fadeBgTo(targetVol, durationMs = 700) {
+    if (!this.bgAudio) return;
+    clearInterval(this.bgFadeInterval);
+
+    const startVol = this.bgAudio.volume;
+    const steps = Math.max(1, Math.round(durationMs / 40));
+    let step = 0;
+
+    this.bgFadeInterval = setInterval(() => {
+      step += 1;
+      const t = Math.min(1, step / steps);
+      const nextVol = startVol + (targetVol - startVol) * t;
+      this.bgAudio.volume = Math.max(0, Math.min(1, nextVol));
+      if (t >= 1) {
+        clearInterval(this.bgFadeInterval);
+        this.bgFadeInterval = null;
+        if (targetVol === 0 && (this.isMuted || !this.musicEnabled)) {
+          this.bgAudio.pause();
+        }
+      }
+    }, 40);
+  }
+
+  /**
+   * Starts looping background ambiance music (called right after intro finishes).
+   * If browser blocks autoplay before user interaction, stays armed and begins
+   * smoothly on the very first click/keypress/touch.
+   */
+  startBackgroundMusic() {
+    this.bgMusicRequested = true;
+    if (this.isMuted || !this.musicEnabled) {
+      this._notify();
+      return false;
+    }
+
+    const audio = this._ensureBgAudio();
+    const target = this._targetBgVolume();
+
+    if (!audio.paused) {
+      this._fadeBgTo(target, 400);
+      this._notify();
+      return true;
+    }
+
+    audio.volume = 0;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          this._fadeBgTo(this._targetBgVolume(), 950);
+          this._notify();
+        })
+        .catch(() => {
+          // Autoplay blocked until first interaction — stays armed via bgMusicRequested
+          this._notify();
+        });
+    } else {
+      this._fadeBgTo(target, 950);
+      this._notify();
+    }
+    return true;
+  }
+
+  pauseBackgroundMusicForIntro() {
+    clearInterval(this.bgFadeInterval);
+    if (this.bgAudio && !this.bgAudio.paused) {
+      this.bgAudio.pause();
+      this.bgAudio.currentTime = 0;
+      this.bgAudio.volume = 0;
+    }
+    this.bgMusicRequested = false;
+    this._notify();
+  }
+
+  setMusicVolume(newVol) {
+    this.musicVolume = Math.max(0, Math.min(1, newVol));
+    localStorage.setItem('mut_music_vol', String(this.musicVolume));
+    if (this.bgAudio) {
+      clearInterval(this.bgFadeInterval);
+      this.bgAudio.volume = this._targetBgVolume();
+      if (this.bgMusicRequested && !this.isMuted && this.musicEnabled && this.bgAudio.paused && this.musicVolume > 0) {
+        this.startBackgroundMusic();
+      }
+    }
+    this._notify();
+  }
+
+  toggleMusic() {
+    this.musicEnabled = !this.musicEnabled;
+    localStorage.setItem('mut_music_enabled', String(this.musicEnabled));
+    if (!this.musicEnabled) {
+      this._fadeBgTo(0, 260);
+    } else if (!this.isMuted && this.bgMusicRequested) {
+      this.startBackgroundMusic();
+    }
+    this._notify();
+    return this.musicEnabled;
   }
 
   ensureContext() {
@@ -52,6 +207,14 @@ class AudioManager {
       this._synthesizeStartup();
     }
 
+    // If intro already finished and background music was waiting for gesture, start looping now!
+    if (this.bgMusicRequested && !this.isMuted && this.musicEnabled) {
+      const audio = this._ensureBgAudio();
+      if (audio.paused) {
+        this.startBackgroundMusic();
+      }
+    }
+
     this.isUnlocked = true;
     return true;
   }
@@ -70,21 +233,34 @@ class AudioManager {
     if (this.masterGain && this.ctx && !this.isMuted) {
       this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
     }
+    if (this.bgAudio && !this.isMuted && this.musicEnabled) {
+      clearInterval(this.bgFadeInterval);
+      this.bgAudio.volume = this._targetBgVolume();
+    }
+    this._notify();
   }
 
   toggleMute() {
     this.isMuted = !this.isMuted;
     localStorage.setItem('mut_sound_muted', String(this.isMuted));
+
     if (this.masterGain && this.ctx) {
       const target = this.isMuted ? 0 : this.volume;
       this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.05);
     }
+
+    if (this.isMuted) {
+      this._fadeBgTo(0, 220);
+    } else if (this.bgMusicRequested && this.musicEnabled) {
+      this.startBackgroundMusic();
+    }
+
+    this._notify();
     return this.isMuted;
   }
 
   /**
-   * Console Startup Activation Soundscape:
-   * Sets pendingStartup BEFORE resuming context so there is zero race condition.
+   * Console Startup Activation Soundscape
    */
   playStartup() {
     if (this.isMuted) return false;
@@ -96,7 +272,6 @@ class AudioManager {
       return true;
     }
 
-    // Arm BEFORE calling resume() so async resume or statechange triggers immediately
     this.pendingStartup = true;
     this.unlock();
     return false;
@@ -107,7 +282,6 @@ class AudioManager {
     const t = this.ctx.currentTime + 0.02;
     const m = this.masterGain;
 
-    // 1. Warm foundational bass + octave (clearly audible on laptop speakers & headphones)
     [92.5, 185.0].forEach((freq, i) => {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
@@ -132,7 +306,6 @@ class AudioManager {
       osc.stop(t + 2.5);
     });
 
-    // 2. Smooth upward air-shimmer sweep
     const swell = this.ctx.createOscillator();
     const sGain = this.ctx.createGain();
     const sFilt = this.ctx.createBiquadFilter();
@@ -155,7 +328,6 @@ class AudioManager {
     swell.start(t);
     swell.stop(t + 1.25);
 
-    // 3. Crystalline PlayStation-inspired Studio Chord Bloom (F#4, A#4, C#5, F5, A#5)
     const chordTime = t + 0.22;
     const freqs = [369.99, 466.16, 554.37, 698.46, 932.33];
 
@@ -189,9 +361,6 @@ class AudioManager {
     });
   }
 
-  /**
-   * Navigation tick when moving between tiles or menu tabs.
-   */
   playNavTick() {
     if (!this.ctx || this.isMuted) return;
     const t = this.ctx.currentTime;
@@ -211,9 +380,6 @@ class AudioManager {
     osc.stop(t + 0.035);
   }
 
-  /**
-   * Deeper select tone when hovering a game tile or changing main views.
-   */
   playSelect() {
     if (!this.ctx || this.isMuted) return;
     const t = this.ctx.currentTime;
@@ -233,14 +399,10 @@ class AudioManager {
     osc.stop(t + 0.11);
   }
 
-  /**
-   * Cinematic transition sound when opening a project hub or entering dashboard.
-   */
   playOpenHub() {
     if (!this.ctx || this.isMuted) return;
     const t = this.ctx.currentTime;
 
-    // Rising sweep
     const osc = this.ctx.createOscillator();
     const filt = this.ctx.createBiquadFilter();
     const g = this.ctx.createGain();
@@ -264,9 +426,6 @@ class AudioManager {
     osc.stop(t + 0.38);
   }
 
-  /**
-   * Soft descending tone when returning back or closing modal.
-   */
   playBack() {
     if (!this.ctx || this.isMuted) return;
     const t = this.ctx.currentTime;
@@ -284,56 +443,6 @@ class AudioManager {
     g.connect(this.masterGain);
     osc.start(t);
     osc.stop(t + 0.15);
-  }
-
-  /**
-   * Trophy unlocked fanfare chime.
-   */
-  playTrophyUnlock() {
-    if (!this.ctx || this.isMuted) return;
-    const t = this.ctx.currentTime;
-    // Ascending arpeggio (C5, E5, G5, C6)
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-
-    notes.forEach((freq, i) => {
-      const osc = this.ctx.createOscillator();
-      const g = this.ctx.createGain();
-      const noteTime = t + i * 0.07;
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, noteTime);
-
-      g.gain.setValueAtTime(0.001, noteTime);
-      g.gain.linearRampToValueAtTime(0.1, noteTime + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, noteTime + (i === 3 ? 0.6 : 0.25));
-
-      osc.connect(g);
-      g.connect(this.masterGain);
-      osc.start(noteTime);
-      osc.stop(noteTime + 0.65);
-    });
-  }
-
-  /**
-   * Control Centre slide chime.
-   */
-  playControlCenter() {
-    if (!this.ctx || this.isMuted) return;
-    const t = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const g = this.ctx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(320, t);
-    osc.frequency.exponentialRampToValueAtTime(580, t + 0.08);
-
-    g.gain.setValueAtTime(0.06, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-
-    osc.connect(g);
-    g.connect(this.masterGain);
-    osc.start(t);
-    osc.stop(t + 0.2);
   }
 }
 
