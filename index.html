@@ -10,11 +10,11 @@
     />
     <link rel="icon" type="image/png" href="./portfolio/brand/mut-favicon.png" />
 
-    <!-- PlayStation 5 SST-inspired Clean Humanist Sans Typography -->
+    <!-- Fredoka Font System -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -69,7 +69,7 @@
         </div>
 
         <div class="bg_about_content tab_content" id="bg_about">
-          <div class="about_bg_photo" id="about_bg_photo" style="background-image: url('./portfolio/scifi-env.jpg')"></div>
+          <div class="about_bg_photo" id="about_bg_photo" style="background-image: url('./portfolio/projects/3d-scifi-env.jpg')"></div>
           <div class="about_bg_scrim"></div>
           <div class="about_bg_glow" id="about_bg_glow"></div>
         </div>
@@ -143,7 +143,7 @@
           <section class="ps_account_strip" id="ps_player_account_card" aria-label="Creator account">
             <div class="ps_account_identity">
               <div class="ps_account_avatar has_photo">
-                <img src="./portfolio/portrait.jpg" alt="Muhammed Usame Toktaş" />
+                <img src="./portfolio/profile-portrait.png" alt="Muhammed Usame Toktaş" />
               </div>
               <div class="ps_account_text">
                 <div class="ps_account_name_row">
@@ -299,7 +299,7 @@
                   </div>
                 </div>
 
-                <!-- 2.5D Multi-Plane Portrait Diorama (Backplate + Portrait + 2D Cutout) -->
+                <!-- 2.5D Multi-Plane Portrait Diorama (Backplate + Portrait + Dual PNG Cutouts) -->
                 <div class="portrait_stage_3d" id="portrait_stage_3d">
                   <div
                     class="portrait_plane_back"
@@ -308,7 +308,7 @@
                     data-speed-x="-18"
                     data-z="-50"
                   >
-                    <img src="./portfolio/scifi-env.jpg" alt="" aria-hidden="true" />
+                    <img src="./portfolio/projects/3d-scifi-env.jpg" alt="" aria-hidden="true" />
                   </div>
 
                   <div
@@ -318,11 +318,21 @@
                     data-speed-x="0"
                     data-z="0"
                   >
-                    <img src="./portfolio/portrait.jpg" alt="Muhammed Usame Toktaş balancing a red apple on his head" />
+                    <img src="./portfolio/profile-portrait.png" alt="Muhammed Usame Toktaş balancing an apple on his head" />
                     <div class="portrait_caption_bar">
                       <span>Muhammed Usame Toktaş</span>
-                      <span>Digital Game Design · Istanbul</span>
+                      <span>MUT Studio · Digital Game Design</span>
                     </div>
+                  </div>
+
+                  <div
+                    class="portrait_plane_top_decor"
+                    data-cam-layer
+                    data-speed-y="0.22"
+                    data-speed-x="-32"
+                    data-z="88"
+                  >
+                    <img src="./portfolio/decor/flying-eye.png" alt="" aria-hidden="true" />
                   </div>
 
                   <div
@@ -332,24 +342,24 @@
                     data-speed-x="28"
                     data-z="75"
                   >
-                    <img src="./portfolio/standing-robot-2d.png" alt="Original hand-drawn character sketch by Muhammed Usame Toktaş" />
+                    <img src="./portfolio/decor/standing-robot.png" alt="Original hand-drawn robot cutout" />
                   </div>
                 </div>
               </div>
             </section>
 
-            <!-- ACT 02: TRACKING & CRANE SHOTS — 3D · 2.5D · 2D PARALLAX CRAFT -->
+            <!-- ACT 02: TRACKING & CRANE SHOTS — 3D · CONCEPT ART · 2D PNG PARALLAX CRAFT -->
             <section class="cine_act act_dimensions" id="act_dimensions" data-act-index="1">
               <div class="section_heading_block" data-cam-layer data-speed-y="0.04" data-z="12">
                 <span class="section_eyebrow">02 · Across Dimensions</span>
-                <h2 class="section_title">3D, 2.5D &amp; 2D Worlds</h2>
+                <h2 class="section_title">3D Worlds, Concept Art &amp; Hand-Drawn Craft</h2>
                 <p class="section_sub_copy">
-                  Original environments, isometric level blockouts, prop renders, and hand-drawn character art from my
-                  portfolio archive—layered across depth planes as the camera moves.
+                  Original 3D renders, character capsules, sketches, HUD designs, and transparent hand-drawn cutouts
+                  from my portfolio archive—layered across depth planes as the camera moves.
                 </p>
               </div>
 
-              <!-- Stage A: 3D Environments & Stylized Renders (True Z-Depth Collage) -->
+              <!-- Stage A: 3D Environments, Artifacts & Stylized Renders -->
               <div class="dim_stage dim_stage_3d">
                 <div class="dim_stage_visuals stage_3d_collage">
                   <figure
@@ -360,7 +370,7 @@
                     data-rot-y="7"
                     data-z="-20"
                   >
-                    <img src="./portfolio/scifi-env.jpg" alt="3D Sci-Fi Environment Render" />
+                    <img src="./portfolio/projects/3d-scifi-env.jpg" alt="3D Sci-Fi Environment Render" />
                     <figcaption>Sci-Fi Environment · 3D Render</figcaption>
                   </figure>
 
@@ -372,8 +382,8 @@
                     data-rot-y="-8"
                     data-z="48"
                   >
-                    <img src="./portfolio/bedroom-3d.jpg" alt="Stylized Isometric 3D Bedroom Diorama" />
-                    <figcaption>Isometric Bedroom · Blender</figcaption>
+                    <img src="./portfolio/projects/3d-power-cube.jpg" alt="Glowing Energy Core Cube 3D Render" />
+                    <figcaption>Energy Core Cube · HDRI Studies</figcaption>
                   </figure>
 
                   <figure
@@ -384,29 +394,39 @@
                     data-rot-y="6"
                     data-z="72"
                   >
-                    <img src="./portfolio/mushrooms-3d.jpg" alt="Mushrooms in Bottle 3D Glass Render" />
+                    <img src="./portfolio/projects/3d-mushrooms.jpg" alt="Mushrooms in Bottle 3D Glass Render" />
                     <figcaption>Mushrooms in Bottle · Lighting Study</figcaption>
                   </figure>
+
+                  <div
+                    class="cutout_layer cutout_leaf_bot"
+                    data-cam-layer
+                    data-speed-y="0.24"
+                    data-speed-x="34"
+                    data-z="96"
+                  >
+                    <img src="./portfolio/decor/flying-leaf.png" alt="" aria-hidden="true" />
+                  </div>
                 </div>
 
                 <div class="dim_stage_copy" data-cam-layer data-speed-y="0.05" data-z="20">
                   <span class="dim_tag">3D Space · Depth &amp; Atmosphere</span>
                   <h3>3D Environments &amp; Renders</h3>
                   <p>
-                    From moody cinematic sci-fi valleys to warm stylized dioramas and glass lighting studies—building
-                    worlds in Blender, Autodesk Maya, and ZBrush that carry mood before a single line of dialogue.
+                    From moody cinematic sci-fi valleys and glowing energy artifacts to warm stylized dioramas and
+                    weathered game props—building worlds in Blender, Autodesk Maya, ZBrush, and Substance.
                   </p>
                 </div>
               </div>
 
-              <!-- Stage B: 2.5D Isometric Level Design & Game Props -->
+              <!-- Stage B: Concept Art, Character Capsules & Game UI/UX -->
               <div class="dim_stage dim_stage_25d dim_reversed">
                 <div class="dim_stage_copy" data-cam-layer data-speed-y="0.05" data-z="20">
-                  <span class="dim_tag">2.5D Perspective · Spatial Design</span>
-                  <h3>Isometric Levels &amp; Game-Ready Props</h3>
+                  <span class="dim_tag">Concept Art · Characters, Posters &amp; UI</span>
+                  <h3>Characters, Illustrations &amp; Game UI</h3>
                   <p>
-                    Designing readable spatial architecture, sightlines, and elevation flow alongside Substance-textured
-                    3D game props—bridging level preproduction and in-engine presentation.
+                    Developing bold character silhouettes, glowing isometric capsule concepts, illustrated posters, and
+                    high-speed diegetic racing HUDs that give every world a distinct visual voice.
                   </p>
                 </div>
 
@@ -416,12 +436,12 @@
                     data-cam-layer
                     data-speed-y="-0.05"
                     data-speed-x="16"
-                    data-rot-x="9"
-                    data-rot-y="-10"
+                    data-rot-x="7"
+                    data-rot-y="-9"
                     data-z="0"
                   >
-                    <img src="./portfolio/iso-palace-25d.png" alt="Isometric Palace Level Blockout" />
-                    <figcaption>Isometric Palace · Level Layout</figcaption>
+                    <img src="./portfolio/projects/art-capsules.jpg" alt="Isometric Character Capsules Concept Art" />
+                    <figcaption>Character Capsules · Concept Art</figcaption>
                   </figure>
 
                   <figure
@@ -432,8 +452,8 @@
                     data-rot-y="8"
                     data-z="52"
                   >
-                    <img src="./portfolio/container-3d.jpg" alt="Game Lab Shipping Container Substance Render" />
-                    <figcaption>Game Lab Container · Substance</figcaption>
+                    <img src="./portfolio/projects/uiux-turbo.jpg" alt="Sci-Fi Racing Cockpit HUD UI Design" />
+                    <figcaption>Turbo Racing HUD · UI / UX</figcaption>
                   </figure>
 
                   <figure
@@ -444,16 +464,26 @@
                     data-rot-y="-6"
                     data-z="82"
                   >
-                    <img src="./portfolio/powerbox-3d.jpg" alt="3D Power Box Prop Render" />
-                    <figcaption>Power Box · 3D Prop</figcaption>
+                    <img src="./portfolio/projects/art-illustrations.jpg" alt="Posters and Character Illustrations" />
+                    <figcaption>Posters &amp; Character Turnarounds</figcaption>
                   </figure>
+
+                  <div
+                    class="cutout_layer cutout_warrior"
+                    data-cam-layer
+                    data-speed-y="0.21"
+                    data-speed-x="-32"
+                    data-z="94"
+                  >
+                    <img src="./portfolio/decor/green-warrior.png" alt="" aria-hidden="true" />
+                  </div>
                 </div>
               </div>
 
-              <!-- Stage C: 2D Hand-Drawn Cutouts & Pixel Worlds (True Multi-Plane 2D Parallax) -->
+              <!-- Stage C: 2D Hand-Drawn Sketches, Game Props & Multi-Plane PNG Cutouts -->
               <div class="dim_stage dim_stage_2d">
                 <div class="dim_stage_visuals stage_2d_diorama">
-                  <!-- Plane 0 (Back): Pixel Art Night Forest & Character Concept Sheet -->
+                  <!-- Plane 0 (Back): Colored Character Sketches & Culinary Concept Sheet -->
                   <figure
                     class="depth_frame frame_2d_pixel"
                     data-cam-layer
@@ -461,8 +491,8 @@
                     data-speed-x="-18"
                     data-z="-35"
                   >
-                    <img src="./portfolio/pixel-forest-2d.png" class="pixel_crisp" alt="2D Pixel Art Night Magic Forest Scene" />
-                    <figcaption>Magic Forest · Aseprite Tileset</figcaption>
+                    <img src="./portfolio/projects/art-colored-sketches.jpg" alt="Colored Creature and Robot Concept Sketches" />
+                    <figcaption>Character &amp; Creature Roster · Sketches</figcaption>
                   </figure>
 
                   <figure
@@ -472,11 +502,11 @@
                     data-speed-x="12"
                     data-z="0"
                   >
-                    <img src="./portfolio/character-sheet-2d.jpg" alt="Hand-drawn 2D Character and World Concept Designs" />
-                    <figcaption>Character &amp; World Concepts · 2D</figcaption>
+                    <img src="./portfolio/projects/art-culinary-4.jpg" alt="Hand-drawn Dottopus Pizza Box and Culinary Game Props" />
+                    <figcaption>Sketch-to-Color Game Props · 2D</figcaption>
                   </figure>
 
-                  <!-- Plane 1 (Mid): Floating Transparent 2D Cyborg Cutout -->
+                  <!-- Plane 1 (Mid): Transparent Hand-Drawn PNG Cutouts -->
                   <div
                     class="cutout_layer cutout_cyborg"
                     data-cam-layer
@@ -484,7 +514,17 @@
                     data-speed-x="-34"
                     data-z="64"
                   >
-                    <img src="./portfolio/cyborg-2d.png" alt="Original 2D Cyborg Robot Character" />
+                    <img src="./portfolio/decor/cyborg.png" alt="Original 2D Cyborg Robot Character" />
+                  </div>
+
+                  <div
+                    class="cutout_layer cutout_spice"
+                    data-cam-layer
+                    data-speed-y="0.19"
+                    data-speed-x="-16"
+                    data-z="78"
+                  >
+                    <img src="./portfolio/decor/dot-spice.png" alt="" aria-hidden="true" />
                   </div>
 
                   <!-- Plane 2 (Foreground): Sweeping Transparent 2D Robot Arm Cutout -->
@@ -495,16 +535,16 @@
                     data-speed-x="40"
                     data-z="105"
                   >
-                    <img src="./portfolio/robot-arm-2d.png" alt="Original 2D Mechanical Arm Illustration" />
+                    <img src="./portfolio/decor/robot-arm.png" alt="Original 2D Mechanical Arm Illustration" />
                   </div>
                 </div>
 
                 <div class="dim_stage_copy" data-cam-layer data-speed-y="0.05" data-z="20">
-                  <span class="dim_tag">2D Craft · Sketches &amp; Pixel Worlds</span>
-                  <h3>2D Characters, Sketches &amp; Tilesets</h3>
+                  <span class="dim_tag">2D Craft · Sketches, Props &amp; Drawings</span>
+                  <h3>Hand-Drawn Sketches &amp; Game Props</h3>
                   <p>
-                    Every game starts with rough character silhouettes, playful sketches, and readable 2D pixel tilesets
-                    before moving into playable Unity prototypes—keeping personality at the heart of every mechanic.
+                    Every game starts with rough character silhouettes, playful drawings, and hand-inked prop studies
+                    before moving into playable prototypes—keeping personality and fun at the heart of every mechanic.
                   </p>
                 </div>
               </div>
@@ -581,7 +621,7 @@
                   </article>
                 </div>
 
-                <!-- Floating Parallax Side Visual: Dottopus Arcade & Part Time Guards -->
+                <!-- Floating Parallax Side Visual: Dottopus Arcade & Concept Art Showcase -->
                 <div class="experience_side_stage">
                   <div
                     class="arcade_parallax_prop"
@@ -591,7 +631,7 @@
                     data-rot-y="-8"
                     data-z="56"
                   >
-                    <img src="./portfolio/dottopus-arcade.png" alt="Dottopus Game Design Club Arcade Artwork" />
+                    <img src="./portfolio/decor/arcade.png" alt="Dottopus Game Design Club Arcade Artwork" />
                   </div>
 
                   <article
@@ -600,16 +640,16 @@
                     data-speed-y="0.07"
                     data-z="20"
                   >
-                    <div class="side_feature_thumb" style="background-image: url('./portfolio/iso-palace-25d.png')"></div>
+                    <div class="side_feature_thumb" style="background-image: url('./portfolio/projects/art-capsules.jpg')"></div>
                     <div class="side_feature_body">
-                      <span class="panel_meta">Featured Project</span>
-                      <h4>Part Time Guards</h4>
+                      <span class="panel_meta">Featured Showcase</span>
+                      <h4>Concept Art &amp; Characters</h4>
                       <p>
-                        A cooperative medieval fantasy game where up to four friends protect and escort a king and his
-                        horse cart toward his kingdom.
+                        Original character concepts, glowing isometric capsules, illustrated posters, and visual
+                        development sheets crafted for indie worlds.
                       </p>
-                      <button type="button" class="ps5_secondary_pill compact" id="about_open_ptg_btn">
-                        Open Project
+                      <button type="button" class="ps5_secondary_pill compact" id="about_open_concept_btn">
+                        Explore Showcase
                       </button>
                     </div>
                   </article>
@@ -619,6 +659,27 @@
 
             <!-- ACT 04: WIDE PAN SHOT — REAL CV SKILLS & TOOLCHAIN -->
             <section class="cine_act act_skills" id="act_skills" data-act-index="3">
+              <div
+                class="ambient_png_decor decor_skills_left"
+                data-cam-layer
+                data-speed-y="0.18"
+                data-speed-x="-24"
+                data-z="40"
+                aria-hidden="true"
+              >
+                <img src="./portfolio/decor/recipe-book.png" alt="" />
+              </div>
+              <div
+                class="ambient_png_decor decor_skills_right"
+                data-cam-layer
+                data-speed-y="0.22"
+                data-speed-x="26"
+                data-z="52"
+                aria-hidden="true"
+              >
+                <img src="./portfolio/decor/chicken-timer.png" alt="" />
+              </div>
+
               <div class="section_heading_block" data-cam-layer data-speed-y="0.04" data-z="10">
                 <span class="section_eyebrow">04 · Capabilities</span>
                 <h2 class="section_title">Skills &amp; Production Toolkit</h2>
@@ -684,6 +745,8 @@
             <!-- ACT 05: PULL-BACK FINALE — VERIFIED CONTACT & NAVIGATION -->
             <section class="cine_act act_connect" id="act_connect" data-act-index="4">
               <div class="about_cta_card">
+                <img src="./portfolio/decor/flying-eye.png" alt="" class="cta_corner_decor decor_left" aria-hidden="true" />
+                <img src="./portfolio/decor/flying-leaf.png" alt="" class="cta_corner_decor decor_right" aria-hidden="true" />
                 <span class="section_eyebrow">05 · Connect</span>
                 <h2>Let’s Build Something Playable</h2>
                 <p>
@@ -739,6 +802,7 @@
              ================================================================= -->
         <div class="fg_store_content tab_content" id="fg_store">
           <div class="library_container">
+            <img src="./portfolio/decor/flying-leaf.png" alt="" class="section_float_decor library_decor_tr" aria-hidden="true" />
             <div class="library_header">
               <div>
                 <span class="section_eyebrow">Portfolio Collection</span>
@@ -760,43 +824,18 @@
              ================================================================= -->
         <div class="fg_friends_content tab_content" id="fg_friends">
           <div class="community_container">
-            <!-- Hero: Event Production & Community Leadership -->
-            <div class="community_hero_split">
-              <div class="community_header_card">
-                <span class="section_eyebrow">Former Co-Founded Community · İstinye University · 2023–2026</span>
-                <h1 class="community_title">Dottopus Game Design Club</h1>
-                <p class="community_role_line">
-                  Co-Founder &amp; Event Organizer · Co-founded with <strong>Cennet Gizmen</strong>
-                </p>
-                <p class="community_lead">
-                  Built from a student game design club into a multi-year event production and game development
-                  community. Across 24 organized game jams, workshops, conferences, hackathons, and social gatherings
-                  from 2023 to 2026, my work focused on event production, community building, team coordination,
-                  inter-community collaborations, and on-site operations.
-                </p>
-
-                <!-- Production Capabilities -->
-                <div class="community_capabilities" id="community_capabilities" aria-label="Event production capabilities">
-                  <!-- Populated by main.js -->
+            <!-- Hero: Event Production & Community Leadership (Clean Full-Width Card, No Side Image) -->
+            <div class="community_header_card">
+              <div class="community_header_top">
+                <div class="community_header_titles">
+                  <span class="section_eyebrow">Former Co-Founded Community · İstinye University · 2023–2026</span>
+                  <h1 class="community_title">Dottopus Game Design Club</h1>
+                  <p class="community_role_line">
+                    Co-Founder &amp; Event Organizer · Co-founded with <strong>Cennet Gizmen</strong>
+                  </p>
                 </div>
 
-                <!-- Official Dottopus Links (6 Verified Links) -->
-                <div class="community_links_block">
-                  <span class="community_links_label">Community Channels</span>
-                  <div class="community_links_row" id="community_links_row">
-                    <!-- Populated by main.js -->
-                  </div>
-                </div>
-
-                <p class="community_note">
-                  Note: Dottopus Game Design Club (2023–2026) is presented as a former co-founded community and event
-                  production portfolio rather than a current active position.
-                </p>
-              </div>
-
-              <div class="community_visual_card">
-                <img src="./portfolio/container-3d.jpg" alt="Dottopus Game Lab 3D Shipping Container Render" />
-                <div class="community_visual_overlay">
+                <div class="community_inline_stats" aria-label="Event production overview">
                   <div class="community_stat_pair">
                     <span class="c_stat_num">24</span>
                     <span class="c_stat_lbl">Organized Events</span>
@@ -808,6 +847,31 @@
                   </div>
                 </div>
               </div>
+
+              <p class="community_lead">
+                Built from a student game design club into a multi-year event production and game development
+                community. Across 24 organized game jams, workshops, conferences, hackathons, and social gatherings
+                from 2023 to 2026, my work focused on event production, community building, team coordination,
+                inter-community collaborations, and on-site operations.
+              </p>
+
+              <!-- Production Capabilities -->
+              <div class="community_capabilities" id="community_capabilities" aria-label="Event production capabilities">
+                <!-- Populated by main.js -->
+              </div>
+
+              <!-- Official Dottopus Links (6 Verified Links) -->
+              <div class="community_links_block">
+                <span class="community_links_label">Community Channels</span>
+                <div class="community_links_row" id="community_links_row">
+                  <!-- Populated by main.js -->
+                </div>
+              </div>
+
+              <p class="community_note">
+                Note: Dottopus Game Design Club (2023–2026) is presented as a former co-founded community and event
+                production portfolio rather than a current active position.
+              </p>
             </div>
 
             <!-- Interactive Events Archive -->
@@ -858,7 +922,7 @@
         <div class="panel_header">
           <div class="panel_identity">
             <div class="panel_avatar has_photo">
-              <img src="./portfolio/portrait.jpg" alt="Muhammed Usame Toktaş" />
+              <img src="./portfolio/profile-portrait.png" alt="Muhammed Usame Toktaş" />
             </div>
             <div class="panel_user_meta">
               <div class="panel_studio_row">

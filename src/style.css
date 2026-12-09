@@ -1,36 +1,40 @@
 /* ==========================================================================
-   MUT CONSOLE INTERFACE — AUTHENTIC PLAYSTATION 5 DESIGN SYSTEM
-   Typography: SST / Inter / Plus Jakarta Sans (Clean Humanist Sans)
-   Palette: Deep Obsidian (#0A0C10), Frosted Slate, Crisp White (#FFFFFF),
-            Silver (#DCE2EC / #A5AEBE), Restrained Sony Cobalt (#0070D1)
+   MUT STUDIO CONSOLE INTERFACE — PLAYSTATION 5 INSPIRED DESIGN SYSTEM
+   Typography: Fredoka (Warm Rounded Studio Display & Interface Sans)
+   Palette: Deep Warm Obsidian (#0B0A0D), Frosted Charcoal Glass,
+            MUT Signature Orange (#FF6200), Warm Amber (#FF8533), Crisp White (#FFFFFF)
    ========================================================================== */
 
 :root {
-  --font-ps5: 'SST', 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ps5: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --bg-obsidian: #0a0c10;
-  --bg-elevated: #12151c;
-  --surface-glass: rgba(24, 27, 35, 0.74);
-  --surface-glass-strong: rgba(20, 23, 31, 0.88);
-  --surface-hover: rgba(34, 39, 50, 0.86);
+  --bg-obsidian: #0b0a0d;
+  --bg-elevated: #141217;
+  --surface-glass: rgba(24, 21, 26, 0.78);
+  --surface-glass-strong: rgba(20, 17, 22, 0.9);
+  --surface-hover: rgba(36, 30, 34, 0.88);
 
   --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-medium: rgba(255, 255, 255, 0.18);
-  --border-focus: #ffffff;
+  --border-medium: rgba(255, 133, 51, 0.28);
+  --border-focus: #ff6200;
 
   --text-primary: #ffffff;
-  --text-secondary: #dce2ec;
-  --text-muted: #a5aebe;
-  --text-subtle: rgba(255, 255, 255, 0.56);
+  --text-secondary: #ece6e1;
+  --text-muted: #b3a79f;
+  --text-subtle: rgba(255, 255, 255, 0.58);
 
-  --ps-blue: #0070d1;
-  --ps-blue-soft: #2e84e6;
+  --mut-orange: #ff6200;
+  --mut-amber: #ff8533;
+  --mut-gold: #ffaa4c;
+  --mut-ember: #cc4400;
+  --ps-blue: #ff6200;
+  --ps-blue-soft: #ff8533;
 
   --gutter: clamp(1.5rem, 4.8vw, 4.5rem);
   --topbar-height: 76px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --ease-ps5: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -162,12 +166,12 @@ a:focus-visible,
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 112, 209, 0.7) 25%,
-    #ffffff 50%,
-    rgba(0, 112, 209, 0.7) 75%,
+    rgba(255, 98, 0, 0.82) 25%,
+    #ffbe85 50%,
+    rgba(255, 98, 0, 0.82) 75%,
     transparent 100%
   );
-  box-shadow: 0 0 24px rgba(0, 112, 209, 0.65);
+  box-shadow: 0 0 28px rgba(255, 98, 0, 0.75);
   z-index: 9999;
   opacity: 0;
   pointer-events: none;
@@ -278,7 +282,7 @@ body.is_booting .boot_sweep_line {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: radial-gradient(circle at 50% 45%, #121725 0%, #090b10 62%, #040507 100%);
+  background: radial-gradient(circle at 50% 45%, #23130b 0%, #0e0b0d 58%, #060507 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -305,11 +309,11 @@ body.is_booting .boot_sweep_line {
 }
 
 .intro_ambient_orb.orb_a {
-  width: 44vw;
-  height: 44vw;
-  max-width: 560px;
-  max-height: 560px;
-  background: radial-gradient(circle, rgba(0, 112, 209, 0.26) 0%, transparent 70%);
+  width: 46vw;
+  height: 46vw;
+  max-width: 580px;
+  max-height: 580px;
+  background: radial-gradient(circle, rgba(255, 98, 0, 0.34) 0%, transparent 70%);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -56%);
@@ -320,7 +324,7 @@ body.is_booting .boot_sweep_line {
   height: 30vw;
   max-width: 380px;
   max-height: 380px;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 170, 76, 0.14) 0%, transparent 72%);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -44%);
@@ -330,8 +334,8 @@ body.is_booting .boot_sweep_line {
   position: absolute;
   width: 2px;
   height: 42vh;
-  background: linear-gradient(180deg, transparent 0%, rgba(77, 163, 255, 0.7) 35%, #ffffff 50%, rgba(77, 163, 255, 0.7) 65%, transparent 100%);
-  box-shadow: 0 0 28px rgba(77, 163, 255, 0.7);
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 98, 0, 0.8) 35%, #ffd2a6 50%, rgba(255, 98, 0, 0.8) 65%, transparent 100%);
+  box-shadow: 0 0 28px rgba(255, 98, 0, 0.75);
   animation: introApertureBloom 1.1s var(--ease-ps5) forwards;
   pointer-events: none;
 }
@@ -348,8 +352,8 @@ body.is_booting .boot_sweep_line {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 0 8px rgba(77, 163, 255, 0.7);
+  background: rgba(255, 224, 196, 0.85);
+  box-shadow: 0 0 10px rgba(255, 98, 0, 0.8);
   opacity: 0;
   animation: moteRise 2.6s ease-out infinite;
 }
@@ -398,17 +402,17 @@ body.is_booting .boot_sweep_line {
   0% {
     opacity: 0;
     transform: scale(0.84) translateY(10px);
-    filter: drop-shadow(0 0 0 rgba(46, 132, 230, 0));
+    filter: drop-shadow(0 0 0 rgba(255, 98, 0, 0));
   }
   60% {
     opacity: 1;
     transform: scale(1.02) translateY(0);
-    filter: drop-shadow(0 12px 32px rgba(46, 132, 230, 0.42));
+    filter: drop-shadow(0 14px 36px rgba(255, 98, 0, 0.55));
   }
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
-    filter: drop-shadow(0 10px 26px rgba(0, 112, 209, 0.32));
+    filter: drop-shadow(0 12px 30px rgba(255, 98, 0, 0.42));
   }
 }
 
@@ -748,7 +752,7 @@ body.is_booting .boot_sweep_line {
   right: -5%;
   width: 65vw;
   height: 65vh;
-  background: radial-gradient(circle at center, rgba(77, 163, 255, 0.1) 0%, transparent 64%);
+  background: radial-gradient(circle at center, rgba(255, 98, 0, 0.16) 0%, transparent 64%);
   will-change: transform;
 }
 
@@ -761,8 +765,8 @@ body.is_booting .boot_sweep_line {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(28, 38, 58, 0.32) 0%, transparent 70%),
-    #0a0c10;
+    radial-gradient(ellipse 68% 46% at 50% 0%, rgba(255, 98, 0, 0.14) 0%, rgba(255, 133, 51, 0.04) 40%, transparent 72%),
+    #0b0a0d;
 }
 
 /* ==========================================================================
@@ -920,9 +924,10 @@ body.is_booting .boot_sweep_line {
   bottom: 0;
   left: 0;
   width: 0;
-  height: 2px;
+  height: 3px;
   border-radius: 9999px;
-  background-color: #ffffff;
+  background-color: var(--mut-orange);
+  box-shadow: 0 0 12px rgba(255, 98, 0, 0.55);
   transition: left 0.28s var(--ease-ps5), width 0.28s var(--ease-ps5);
 }
 
@@ -934,35 +939,36 @@ body.is_booting .boot_sweep_line {
 
 .console_clock {
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.9);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
 }
 
 /* ==========================================================================
-   4. SHARED PS5 BUTTONS & TYPOGRAPHY HELPERS
+   4. SHARED PS5 BUTTONS & TYPOGRAPHY HELPERS (MUT ORANGE #FF6200)
    ========================================================================== */
 .ps5_primary_pill {
   height: 46px;
-  padding: 0 1.75rem;
+  padding: 0 1.8rem;
   border-radius: 9999px;
-  background-color: #ffffff;
-  color: #0a0c10;
-  font-size: 0.95rem;
+  background-color: var(--mut-orange);
+  color: #ffffff;
+  font-size: 0.96rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 8px 24px rgba(255, 98, 0, 0.3);
   transition: transform 0.2s var(--ease-ps5), background-color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .ps5_primary_pill:hover {
-  background-color: #f0f3f8;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  background-color: var(--mut-amber);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 98, 0, 0.45);
 }
 
 .ps5_primary_pill:active {
@@ -973,7 +979,7 @@ body.is_booting .boot_sweep_line {
   height: 46px;
   padding: 0 1.45rem;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -988,8 +994,8 @@ body.is_booting .boot_sweep_line {
 }
 
 .ps5_secondary_pill:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 98, 0, 0.18);
+  border-color: rgba(255, 133, 51, 0.65);
   transform: translateY(-1px);
 }
 
@@ -1002,10 +1008,10 @@ body.is_booting .boot_sweep_line {
 .section_eyebrow {
   display: inline-block;
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--mut-amber);
   margin-bottom: 0.55rem;
 }
 
@@ -1075,7 +1081,7 @@ body.is_booting .boot_sweep_line {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 32% 24%;
+  object-position: 50% 24%;
   display: block;
 }
 
@@ -1130,9 +1136,9 @@ body.is_booting .boot_sweep_line {
 }
 
 .ps_account_btn:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0a0c10;
+  background: var(--mut-orange);
+  border-color: var(--mut-orange);
+  color: #ffffff;
 }
 
 /* Horizontal PS5 Project Tiles Carousel — Strictly Self-Contained Scroll Track */
@@ -1188,15 +1194,15 @@ body.is_booting .boot_sweep_line {
   transform: translateY(-2px);
 }
 
-/* Authentic PS5 White Focus Outline */
+/* Authentic PS5 Focus Outline with MUT Signature Orange Halo */
 .game_card.is-custom-selected {
   width: 196px;
   min-width: 196px;
   height: 196px;
-  border: 2px solid #ffffff;
-  outline: 2px solid rgba(255, 255, 255, 0.25);
+  border: 2.5px solid var(--mut-orange);
+  outline: 2px solid rgba(255, 98, 0, 0.35);
   outline-offset: 4px;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(255, 98, 0, 0.25);
 }
 
 .card_title_overlay {
@@ -1455,9 +1461,9 @@ body.is_booting .boot_sweep_line {
 }
 
 .cine_dot.active .dot_pip {
-  background: #ffffff;
+  background: var(--mut-orange);
   transform: scale(1.45);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 14px rgba(255, 98, 0, 0.75);
 }
 
 /* Active 3D Perspective Camera Rig */
@@ -1538,10 +1544,10 @@ body.is_booting .boot_sweep_line {
   width: fit-content;
   margin: 0.35rem 0;
   padding: 0.6rem 1.2rem;
-  border-left: 2px solid #ffffff;
-  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--mut-orange);
+  background: rgba(255, 98, 0, 0.1);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 1.12rem;
+  font-size: 1.14rem;
   font-weight: 500;
   color: #ffffff;
 }
@@ -1642,7 +1648,22 @@ body.is_booting .boot_sweep_line {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 34% 28%;
+  object-position: 50% 14%;
+  display: block;
+}
+
+.portrait_plane_top_decor {
+  position: absolute;
+  top: -32px;
+  left: -34px;
+  width: 112px;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72));
+}
+
+.portrait_plane_top_decor img {
+  width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -1711,10 +1732,10 @@ body.is_booting .boot_sweep_line {
 
 .dim_tag {
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--mut-amber);
 }
 
 .dim_stage_copy h3 {
@@ -1850,13 +1871,100 @@ body.is_booting .boot_sweep_line {
 .cutout_cyborg {
   left: 6%;
   bottom: -6px;
-  width: 185px;
+  width: 175px;
 }
 
 .cutout_arm {
   right: -12px;
   top: -8px;
   width: 145px;
+}
+
+.cutout_leaf_bot {
+  left: -24px;
+  bottom: -14px;
+  width: 122px;
+}
+
+.cutout_warrior {
+  left: -26px;
+  top: -18px;
+  width: 128px;
+}
+
+.cutout_spice {
+  right: 4%;
+  bottom: -16px;
+  width: 104px;
+  opacity: 0.92;
+}
+
+/* Ambient Floating PNG Decorations (Who I Am Skills, Finale & Projects) */
+.ambient_png_decor {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.24;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.7));
+  z-index: 0;
+}
+
+.ambient_png_decor img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.decor_skills_left {
+  left: -48px;
+  top: -28px;
+  width: 130px;
+}
+
+.decor_skills_right {
+  right: -42px;
+  bottom: -36px;
+  width: 128px;
+}
+
+.about_cta_card {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta_corner_decor {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.22;
+  width: 112px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+}
+
+.cta_corner_decor.decor_left {
+  left: 1.4rem;
+  top: 1.2rem;
+}
+
+.cta_corner_decor.decor_right {
+  right: 1.4rem;
+  bottom: 1.2rem;
+}
+
+.library_container {
+  position: relative;
+}
+
+.section_float_decor {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.2;
+  width: 96px;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+  z-index: 0;
+}
+
+.library_decor_tr {
+  top: -18px;
+  right: -28px;
 }
 
 /* --- ACT 03: REAL CV EXPERIENCE & EDUCATION --- */
@@ -1935,10 +2043,10 @@ body.is_booting .boot_sweep_line {
   position: absolute;
   left: 0;
   top: 0.65em;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--mut-orange);
 }
 
 .edu_faculty {
@@ -2051,9 +2159,9 @@ body.is_booting .boot_sweep_line {
 }
 
 .card_index {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--mut-amber);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2201,10 +2309,11 @@ body.is_booting .boot_sweep_line {
 }
 
 .filter_pill.active {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0a0c10;
+  background: var(--mut-orange);
+  border-color: var(--mut-orange);
+  color: #ffffff;
   font-weight: 600;
+  box-shadow: 0 6px 18px rgba(255, 98, 0, 0.34);
 }
 
 .store_cards_grid {
@@ -2217,7 +2326,7 @@ body.is_booting .boot_sweep_line {
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
-  background-color: #161a24;
+  background-color: #16141a;
   background-size: cover;
   background-position: center;
   border: 1px solid var(--border-subtle);
@@ -2230,8 +2339,8 @@ body.is_booting .boot_sweep_line {
 
 .store_item_tile:hover {
   transform: translateY(-4px);
-  border-color: #ffffff;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+  border-color: var(--mut-orange);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68), 0 0 22px rgba(255, 98, 0, 0.22);
 }
 
 .tile_status_chip {
@@ -2279,13 +2388,6 @@ body.is_booting .boot_sweep_line {
   gap: 2.75rem;
 }
 
-.community_hero_split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-  gap: 1.25rem;
-  align-items: stretch;
-}
-
 .community_header_card {
   padding: 2.35rem 2.5rem;
   border-radius: var(--radius-lg);
@@ -2295,7 +2397,32 @@ body.is_booting .boot_sweep_line {
   -webkit-backdrop-filter: blur(22px);
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 1rem;
+}
+
+.community_header_top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+
+.community_header_titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.community_inline_stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 98, 0, 0.08);
+  border: 1px solid rgba(255, 98, 0, 0.24);
+  flex-shrink: 0;
 }
 
 .community_title {
@@ -2379,10 +2506,11 @@ body.is_booting .boot_sweep_line {
 }
 
 .community_link_pill:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #0a0c10;
+  background: var(--mut-orange);
+  border-color: var(--mut-orange);
+  color: #ffffff;
   transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(255, 98, 0, 0.3);
 }
 
 .c_link_icon {
@@ -2452,9 +2580,9 @@ body.is_booting .boot_sweep_line {
 }
 
 .c_stat_num {
-  font-size: 1.35rem;
-  font-weight: 500;
-  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--mut-amber);
   letter-spacing: -0.02em;
 }
 
@@ -2563,9 +2691,9 @@ body.is_booting .boot_sweep_line {
 
 .event_poster_card:hover {
   transform: translateY(-4px);
-  border-color: #ffffff;
+  border-color: var(--mut-orange);
   background: var(--surface-hover);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), 0 0 22px rgba(255, 98, 0, 0.22);
 }
 
 .event_poster_media {
@@ -2682,9 +2810,9 @@ body.is_booting .boot_sweep_line {
 }
 
 .event_card_more {
-  color: #ffffff;
-  font-weight: 500;
-  opacity: 0.78;
+  color: var(--mut-amber);
+  font-weight: 600;
+  opacity: 0.9;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -3255,7 +3383,8 @@ body.is_booting .boot_sweep_line {
 }
 
 .modal_thumb_btn.active {
-  border: 2px solid #ffffff;
+  border: 2px solid var(--mut-orange);
+  box-shadow: 0 0 14px rgba(255, 98, 0, 0.4);
 }
 
 /* Event Detail Modal Poster Stage & Prev/Next Footer */
@@ -3433,6 +3562,12 @@ body.is_booting .boot_sweep_line {
 
   .community_header_card {
     padding: 1.65rem;
+  }
+
+  .ambient_png_decor,
+  .cta_corner_decor,
+  .section_float_decor {
+    display: none;
   }
 
   .events_archive_grid {

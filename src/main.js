@@ -63,7 +63,7 @@ const panelReplayIntroBtn = document.getElementById('panel_replay_intro_btn');
 // Cross-Section Navigation Buttons
 const accountViewBioBtn = document.getElementById('account_view_bio_btn');
 const aboutJumpConnectBtn = document.getElementById('about_jump_connect_btn');
-const aboutOpenPtgBtn = document.getElementById('about_open_ptg_btn');
+const aboutOpenConceptBtn = document.getElementById('about_open_concept_btn');
 const aboutOpenCommunityBtn = document.getElementById('about_open_community_btn');
 const ctaHomeJumpBtn = document.getElementById('cta_home_jump_btn');
 const ctaProjectsJumpBtn = document.getElementById('cta_projects_jump_btn');
@@ -1208,8 +1208,8 @@ function initEvents() {
     });
   }
 
-  if (aboutOpenPtgBtn) {
-    aboutOpenPtgBtn.addEventListener('click', () => openProjectHub('part-time-guards'));
+  if (aboutOpenConceptBtn) {
+    aboutOpenConceptBtn.addEventListener('click', () => openProjectHub('concept-art-characters'));
   }
 
   if (aboutOpenCommunityBtn) {

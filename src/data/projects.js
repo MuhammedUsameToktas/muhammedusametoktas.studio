@@ -1,69 +1,108 @@
 /**
- * MUT Portfolio — 100% Real Portfolio Resources Dataset
- * Every image and project entry comes directly from Portfolio Resources & CV.
+ * MUT Studio Portfolio — 100% Real Portfolio Resources Dataset
+ * Every image and gallery plate comes directly from Portfolio Resources.
  */
 
 export const PROJECTS_DATA = [
   {
     id: '3d-models-renders',
     title: '3D Models & Renders',
-    subtitle: 'Environments, Dioramas & Game Props',
+    subtitle: 'Environments, Artifacts & Game Props',
     category: '3D Art',
     status: 'Portfolio Showcase',
     isPlaceholder: false,
-    art: './portfolio/scifi-env.jpg',
+    art: './portfolio/projects/3d-scifi-env.jpg',
     gallery: [
-      { src: './portfolio/scifi-env.jpg', caption: 'Sci-Fi Environment Render' },
-      { src: './portfolio/bedroom-3d.jpg', caption: 'Stylized Isometric Bedroom' },
-      { src: './portfolio/mushrooms-3d.jpg', caption: 'Mushrooms in Bottle' },
-      { src: './portfolio/container-3d-angle.jpg', caption: 'Game Lab Shipping Container' },
-      { src: './portfolio/powerbox-3d.jpg', caption: 'Power Box 3D Prop' },
-      { src: './portfolio/winebarrel-3d.jpg', caption: 'Wooden Wine Barrel' }
+      { src: './portfolio/projects/3d-scifi-env.jpg', caption: 'Sci-Fi Environment Render' },
+      { src: './portfolio/projects/3d-power-cube.jpg', caption: 'Energy Core Cube — Studio & Weathered HDRI Studies' },
+      { src: './portfolio/projects/3d-showcase-sheet.jpg', caption: '3D Worlds & Stylized Dioramas Overview' },
+      { src: './portfolio/projects/3d-props-sheet.jpg', caption: 'Textured Game Props — Container, Oil Barrel, Cone & Wine Barrel' },
+      { src: './portfolio/projects/3d-bedroom.jpg', caption: 'Stylized Isometric Bedroom Diorama' },
+      { src: './portfolio/projects/3d-mushrooms.jpg', caption: 'Mushrooms in Bottle — Glass & Lighting Study' },
+      { src: './portfolio/projects/3d-container.jpg', caption: 'Game Lab Shipping Container — Substance Render' },
+      { src: './portfolio/projects/3d-powerbox.jpg', caption: 'Industrial Power Box 3D Prop' },
+      { src: './portfolio/projects/3d-oilbarrel.jpg', caption: 'Weathered Red Oil Barrel Prop' },
+      { src: './portfolio/projects/3d-winebarrel.jpg', caption: 'Wooden Wine Barrel Prop' }
     ],
     roles: '3D Modeling · Texturing · Lighting & Rendering',
-    format: 'Blender · Autodesk Maya · ZBrush',
+    format: 'Blender · Autodesk Maya · ZBrush · Substance',
     shortDesc:
-      'Original 3D environments, stylized dioramas, and textured game-ready props crafted across Blender, Maya, ZBrush, and Substance.',
+      'Original 3D environments, glowing sci-fi artifacts, stylized dioramas, and weathered game-ready props crafted across Blender, Maya, ZBrush, and Substance.',
     fullDesc:
-      'A collection of original 3D scenes and game-ready models spanning moody sci-fi environments, stylized lighting studies, and Substance-textured props including the Game Lab Shipping Container, Power Box, and Wine Barrel.',
+      'A curated collection of original 3D environments and textured game assets spanning moody sci-fi canyons, weathered metallic power cubes, stylized room dioramas, glass lighting studies, and Substance-textured props including the Game Lab Shipping Container, Power Box, Oil Barrel, Traffic Cone, and Wine Barrel.',
     highlights: [
       {
         label: 'Environments & Lighting',
-        detail: 'Sci-Fi canyon environment render, stylized isometric bedroom diorama, and glass bottle lighting study.'
+        detail: 'Sci-Fi canyon environment render, golden-and-weathered energy cube HDRI studies, stylized isometric bedroom, and glowing glass bottle study.'
       },
       {
-        label: 'Props & Texturing',
-        detail: 'Substance-textured Game Lab shipping container, modular power box, and wooden wine barrel models.'
+        label: 'Game-Ready Props',
+        detail: 'Substance-textured Game Lab shipping container, modular power box, weathered oil barrel, traffic cone, and wooden wine barrel.'
       }
     ]
   },
   {
-    id: 'part-time-guards',
-    title: 'Part Time Guards',
-    subtitle: 'Cooperative Medieval Fantasy',
-    category: 'Games',
-    status: 'In Development',
+    id: 'concept-art-characters',
+    title: 'Concept Art & Characters',
+    subtitle: 'Characters, Posters & World Illustrations',
+    category: 'Concept Art',
+    status: 'Portfolio Showcase',
     isPlaceholder: false,
-    art: './portfolio/iso-palace-25d.png',
+    art: './portfolio/projects/art-capsules.jpg',
     gallery: [
-      { src: './portfolio/iso-palace-25d.png', caption: 'Isometric Palace Level Layout' },
-      { src: './portfolio/winebarrel-3d.jpg', caption: 'Medieval Wooden Barrel Prop' }
+      { src: './portfolio/projects/art-capsules.jpg', caption: 'Isometric Character Capsules & Concept Sketches' },
+      { src: './portfolio/projects/art-illustrations.jpg', caption: 'Illustrations — Pitch Your Energy Poster, Character Turnaround & Dottopus Arcade' },
+      { src: './portfolio/projects/art-colored-sketches.jpg', caption: 'Colored Creature, Robot & Cityscape Explorations' },
+      { src: './portfolio/projects/art-isometric-sketches.jpg', caption: 'Isometric Creature & Object Concept Grid' }
     ],
-    roles: 'Game Design · Game Development · Creative Direction · Project Management',
-    format: '4-Player Co-op',
+    roles: 'Character Design · Illustration · Poster & World Preproduction',
+    format: '2D Concept Art & Illustrations',
     shortDesc:
-      'A cooperative medieval fantasy game where up to four friends protect and escort a king and his horse cart toward his kingdom.',
+      'Expressive original character concepts, glowing isometric capsule creatures, event posters, character turnarounds, and playful indie world illustrations.',
     fullDesc:
-      'A cooperative medieval fantasy game where up to four friends protect and escort a king and his horse cart toward his kingdom. Currently paired with original level layout and medieval prop visuals from the portfolio archive while dedicated game screenshots are in production.',
+      'Original visual development work bridging rough character silhouettes and finished illustrations—including isometric character terrariums, the Pitch Your Energy poster, emerald warrior turnaround sheets, Dottopus arcade art, and vibrant hand-inked creature rosters.',
     highlights: [
       {
-        label: 'Core Concept',
-        detail:
-          'Up to four friends work together to protect and escort a king and his horse cart safely toward his kingdom.'
+        label: 'Character & Creature Ideation',
+        detail: 'From isometric cube-constrained monster studies to full-color character capsules and turnaround views.'
       },
       {
-        label: 'Genre & Format',
-        detail: 'Cooperative medieval fantasy adventure focused on teamwork and shared moments.'
+        label: 'Posters & Visual Identity',
+        detail: 'Original illustrated posters and stylized mascot graphics built with bold silhouettes and hand-crafted personality.'
+      }
+    ]
+  },
+  {
+    id: 'sketches-drawings-props',
+    title: 'Sketches, Drawings & Props',
+    subtitle: 'Sketchbooks, Mechanical Studies & Game Props',
+    category: 'Sketches & Drawings',
+    status: 'Portfolio Showcase',
+    isPlaceholder: false,
+    art: './portfolio/projects/art-culinary-4.jpg',
+    gallery: [
+      { src: './portfolio/projects/art-culinary-4.jpg', caption: 'Dottopus Pizza Boxes, Recipe Book & Kitchen Props — Sketch to Color' },
+      { src: './portfolio/projects/art-culinary-1.jpg', caption: 'Culinary Game Props — Spice, Pesto, Chicken Timer & Ingredients' },
+      { src: './portfolio/projects/art-culinary-2.jpg', caption: 'Kitchen Tools & Ingredients — Sketch vs Final Color' },
+      { src: './portfolio/projects/art-culinary-3.jpg', caption: 'Dough, Stand Mixer, Pineapple & Egg Prop Studies' },
+      { src: './portfolio/projects/art-ink-characters.jpg', caption: 'Hand-Inked Character & Creature Exploration Sheet' },
+      { src: './portfolio/projects/art-magenta-sketches.jpg', caption: 'Expressive Magenta Character & Dice Concept Sheet' },
+      { src: './portfolio/projects/art-mech-arms.jpg', caption: 'Modular Mechanical Arm & Claw Weapon Iterations' }
+    ],
+    roles: 'Game Preproduction · Prop Design · Hand-Drawn Sketching',
+    format: '2D Sketching & Prop Concepting',
+    shortDesc:
+      'Hand-drawn concept sheets showing full sketch-to-color pipelines for culinary game props, Dottopus-branded items, modular robot limbs, and character rosters.',
+    fullDesc:
+      'An extensive archive of hand-drawn preproduction drawings and prop studies—comparing grayscale pencil layouts directly against final colored game assets, alongside pages of character silhouettes, mechanical arm attachments, and playful creature sketches.',
+    highlights: [
+      {
+        label: 'Sketch-to-Color Prop Pipeline',
+        detail: 'Complete sets of hand-drawn culinary & Dottopus game props paired side by side from rough value sketch to finished inked color.'
+      },
+      {
+        label: 'Rapid Character & Gear Iteration',
+        detail: 'High-volume silhouette sheets exploring modular mechanical arms, expressive sidekicks, and quirky enemies.'
       }
     ]
   },
@@ -74,116 +113,69 @@ export const PROJECTS_DATA = [
     category: 'UI / UX',
     status: 'Completed Study',
     isPlaceholder: false,
-    art: './portfolio/ui-ux-hud.jpg',
+    art: './portfolio/projects/uiux-turbo.jpg',
     gallery: [
-      { src: './portfolio/ui-ux-hud.jpg', caption: 'Colored Retro CRT Racing HUD' }
+      { src: './portfolio/projects/uiux-turbo.jpg', caption: 'Turbo Speed Effect — Colored Sci-Fi Cockpit HUD' },
+      { src: './portfolio/projects/uiux-sheet.jpg', caption: 'UI / UX Design — Complete Color & Monochrome System Sheet' },
+      { src: './portfolio/projects/uiux-crt.jpg', caption: 'CRT Phosphor Scanline HUD Pass' },
+      { src: './portfolio/projects/uiux-clean.jpg', caption: 'Clean Telemetry & Track Radar Layout' },
+      { src: './portfolio/projects/uiux-bw.jpg', caption: 'Monochrome Hierarchy & Contrast Verification Pass' }
     ],
-    roles: 'UI / UX Design · Visual Direction',
+    roles: 'UI / UX Design · Visual Direction · HUD Systems',
     format: 'Game Interface Design',
     shortDesc:
-      'Diegetic cockpit HUD concept for a high-speed sci-fi racer featuring lap timing, shield telemetry, track radar, and CRT display texture.',
+      'Diegetic cockpit HUD system for a high-speed sci-fi racer featuring turbo speed feedback, lap telemetry, shield status, track radar, and monochrome contrast passes.',
     fullDesc:
-      'A complete diegetic game interface study designed around instant legibility at high speeds—combining retro-futuristic cockpit framing, track radar, lap splits, speed readout, and charge indicators.',
+      'A complete diegetic game interface study designed for instant legibility at high speeds—combining angled cockpit framing, radial turbo speed lines, live track radar, lap splits, shield charge, and monochrome value-checked variants.',
     highlights: [
       {
-        label: 'Information Hierarchy',
-        detail: 'Structured peripheral telemetry panels keep the central forward sightline unobstructed.'
+        label: 'High-Speed Readability',
+        detail: 'Peripheral telemetry framing keeps the center track sightline open while surfacing speed, lap splits, and boost charges at a glance.'
       },
       {
-        label: 'Visual Identity',
-        detail: 'Custom angled frames, green phosphor CRT glow, and readable numeric typography.'
-      }
-    ]
-  },
-  {
-    id: '2d-levels-pixel-art',
-    title: '2D Levels & Pixel Art',
-    subtitle: 'Platformer Tilesets & Scenes',
-    category: '2D & Level Design',
-    status: 'Portfolio Showcase',
-    isPlaceholder: false,
-    art: './portfolio/pixel-level.png',
-    gallery: [
-      { src: './portfolio/pixel-level.png', caption: 'Platformer Level Tileset Layout' },
-      { src: './portfolio/pixel-forest-2d.png', caption: 'Night Magic Forest Scene' },
-      { src: './portfolio/iso-palace-25d.png', caption: 'Isometric Palace Blockout' }
-    ],
-    roles: 'Level Design · 2D Art · Tileset Design',
-    format: 'Aseprite · 2D Level Design',
-    shortDesc:
-      'Modular pixel-art tilesets, multi-tier platformer level layouts, and atmospheric 2D environments built in Aseprite.',
-    fullDesc:
-      'Original 2D game design work exploring modular tileset construction, readable platformer traversal paths, hazard contrast, and atmospheric pixel-art scenes.',
-    highlights: [
-      {
-        label: 'Modular Tilesets',
-        detail: 'Reusable terrain, cliff, waterfall, and foliage tiles built for clean level assembly.'
-      },
-      {
-        label: 'Spatial Readability',
-        detail: 'Clear figure-ground contrast separating playable surfaces, portals, and background layers.'
-      }
-    ]
-  },
-  {
-    id: 'character-concept-design',
-    title: 'Character & Concept Art',
-    subtitle: '2D Characters, Sketches & Worlds',
-    category: '2D & Level Design',
-    status: 'Portfolio Showcase',
-    isPlaceholder: false,
-    art: './portfolio/character-sheet-2d.jpg',
-    gallery: [
-      { src: './portfolio/character-sheet-2d.jpg', caption: 'Character & World Concept Sheet' },
-      { src: './portfolio/cyborg-2d.png', caption: 'Cyborg Robot Character' },
-      { src: './portfolio/standing-robot-2d.png', caption: 'Standing Robot Sketch' },
-      { src: './portfolio/robot-arm-2d.png', caption: 'Mechanical Arm Design' }
-    ],
-    roles: 'Game Preproduction · Character Design',
-    format: '2D Concept Art',
-    shortDesc:
-      'Hand-drawn character silhouettes, robotic creatures, mechanical props, and world sketches created during game preproduction.',
-    fullDesc:
-      'Original hand-drawn preproduction explorations spanning expressive robot characters, mechanical limbs, enemy concepts, and vibrant environment silhouettes.',
-    highlights: [
-      {
-        label: 'Preproduction Exploration',
-        detail: 'Rapid visual ideation translating gameplay roles into distinctive character shapes.'
-      },
-      {
-        label: 'Playful Identity',
-        detail: 'Expressive hand-inked linework and bold silhouettes crafted for memorable indie worlds.'
+        label: 'Color & Value Validation',
+        detail: 'Tested across clean, CRT scanline, turbo speed, and greyscale contrast variants to ensure clear hierarchy.'
       }
     ]
   },
   {
     id: 'toy-physical-design',
     title: 'Toy Design Prototype',
-    subtitle: 'Physical Articulated Character Craft',
-    category: 'Design Studies',
+    subtitle: 'Articulated Mecha Figure & Display Packaging',
+    category: 'Physical Design',
     status: 'Physical Prototype',
     isPlaceholder: false,
-    art: './portfolio/toy-prototype.jpg',
+    art: './portfolio/projects/toy-boxed.jpg',
     gallery: [
-      { src: './portfolio/toy-prototype.jpg', caption: 'Handcrafted Articulated Mecha Prototype' }
+      { src: './portfolio/projects/toy-boxed.jpg', caption: 'Custom "TRY ME!" Illustrated Toy Packaging Box' },
+      { src: './portfolio/projects/toy-front.jpg', caption: 'Articulated Winged Mecha Figure — Front Pose' },
+      { src: './portfolio/projects/toy-mechanism.jpg', caption: 'Mechanical Hinge & Bolt Articulation Back View' },
+      { src: './portfolio/projects/toy-box-alt.jpg', caption: 'Packaged Figure Display Angle' }
     ],
-    roles: 'Physical Prototyping · Character Form',
-    format: 'Physical Toy Design',
+    roles: 'Physical Prototyping · Toy Packaging · Character Form',
+    format: 'Physical Toy & Packaging Design',
     shortDesc:
-      'Handcrafted articulated physical character prototype translating stylized winged mecha proportions into tactile 3D form.',
+      'Handcrafted articulated winged mecha toy complete with bolted joint hardware and a custom hand-illustrated "TRY ME!" retail display box.',
     fullDesc:
-      'A physical toy design study exploring character silhouette, articulated limb construction, and real-world proportions by hand-building a winged robot figure.',
+      'A hands-on physical toy design study translating stylized character proportions into an articulated cardboard-and-hardware mecha figure, complete with custom city-backdrop packaging and interactive "TRY ME!" display presentation.',
     highlights: [
       {
-        label: 'Tactile Form Study',
-        detail: 'Bridges 2D character concepts and 3D spatial proportions through hands-on physical assembly.'
+        label: 'Articulated Construction',
+        detail: 'Functional bolted joints and segmented wings built to hold expressive poses in physical 3D space.'
       },
       {
-        label: 'Articulation & Silhouette',
-        detail: 'Distinctive winged profile and segmented mechanical limbs designed for expressive posing.'
+        label: 'Custom Retail Packaging',
+        detail: 'Hand-illustrated cityscape display box with clear window framing and playful "TRY ME!" callout.'
       }
     ]
   }
 ];
 
-export const CATEGORIES = ['All', '3D Art', 'Games', 'UI / UX', '2D & Level Design', 'Design Studies'];
+export const CATEGORIES = [
+  'All',
+  '3D Art',
+  'Concept Art',
+  'Sketches & Drawings',
+  'UI / UX',
+  'Physical Design'
+];
